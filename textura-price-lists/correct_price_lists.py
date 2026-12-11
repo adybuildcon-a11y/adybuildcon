@@ -8,6 +8,9 @@ Corrections
     Edition after Thread Touch, S.No 71-86.
     Rate = dealer cut rate + 15 (above 200) / + 10 (below 200), rounded up to
     the next multiple of 5; RRP = rate x 2.5 rounded up to the next 10.
+  * Osho Signature list, 11 Dec owner corrections (see SIG_BOOKS): Tierra Rs.350;
+    Tweed Textures 7, Boucle Luxe 6, Woven Studio 5, Jute Craft = Timber + Harbor,
+    Matt Fiber + Zeta, Natural Theory 23 designs at the owner's handwritten rates.
   * Textura Homes list: Cloud Sheer added as Elite Edition book 14 after
     Thread Touch; Your Price = the dealer cut rate on the Cloud Sheer card, Cut and
     Roll by the list's own rule.
@@ -102,14 +105,56 @@ def rrp(rate):
     return -(-rate * 25 // 100) * 10
 
 
-def correct_signature():
-    """Rebuilds the Osho Signature list from the original by moving whole table rows
-    (same fonts, colours, lines and spacing) and replacing only the text that changes.
+# Osho Signature list from the Drift Sheer row 31 onward: (collection, [(design, rate, rrp)])
+# rrp None = the list's rule (rate x 2.5, rounded up to the next 10).  Existing rows keep
+# their printed RRP exactly.  None as a collection = the blank row + ELITE EDITION banner.
+SIG_BOOKS = [
+    ("Drift Sheer", [("Samara", 170, 430), ("Ultra", 220, 550), ("Turkey", 220, 550),
+                     ("Duke", 255, 640), ("Lava", 255, 640), ("Icon", 255, 640),
+                     ("Lux", 255, 640), ("Swiss Linen", 255, 640), ("Coral", 280, 700),
+                     ("Waffle", 280, 700), ("Shine", 280, 700), ("Brill", 385, 970)]),
+    (None, []),
+    # 11 Dec: Tweed Textures 7 fabrics - Coral, Waffle, Duke added.
+    ("Tweed Textures", [("Atom", 415, 1040), ("Basalt", 415, 1040), ("Mosaic", 415, 1040),
+                        ("Overton", 415, 1040), ("Coral", 280, None), ("Waffle", 280, None),
+                        ("Duke", 255, None)]),
+    # 11 Dec: Boucle Luxe 6 fabrics - Aston, Aston Stripe Rs.285 added.
+    ("Boucle Luxe", [("Eden", 445, 1120), ("Leon", 470, 1175), ("Alberta", 445, 1120),
+                     ("Nordic", 495, 1240), ("Aston", 285, None), ("Aston Stripe", 285, None)]),
+    # 11 Dec: Woven Studio 5 fabrics - Intel Rs.190, Pulse Rs.315 added.
+    ("Woven Studio", [("Vienna", 415, 1040), ("Alaska", 470, 1180), ("Darwin", 470, 1180),
+                      ("Intel", 190, None), ("Pulse", 315, None)]),
+    ("Blackout 100", [("Lunar Line", 470, 1180), ("Dusk", 470, 1180), ("Opaque", 520, 1300)]),
+    ("Dark Drape", [("Belgium", 465, 1170), ("Pixel", 465, 1170)]),
+    # 11 Dec: Jute Craft = Timber and Harbor only, Rs.335 each.
+    ("Jute Craft", [("Timber", 335, None), ("Harbor", 335, None)]),
+    # 11 Dec: Matt Fiber - Zeta Rs.515 added.
+    ("Matt Fiber", [("Prestige", 495, 1240), ("Zeta", 515, None)]),
+    ("Softline", [("Velvet", 385, 970)]),
+    ("Premiere Texture-1", [("Cera", 365, 920), ("Clare", 285, 720)]),
+    ("Premiere Texture-2", [("Cera", 365, 920), ("Clare", 285, 720)]),
+    # 11 Dec: Natural Theory from the owner's marked card - the handwritten cut rates
+    # are the list rates (they replace the single "Natural Base" row).
+    ("Natural Theory", [(q, 395, None) for q in ("4207", "4223")]
+                       + [(q, 445, None) for q in ("4201", "4203", "4204", "4206", "4208",
+                                                   "4209", "4211", "4212", "4214", "4215",
+                                                   "4217", "4219", "4220", "4222")]
+                       + [(q, 215, None) for q in ("4216", "4218")]
+                       + [(q, 270, None) for q in ("4202", "4205", "4210", "4213", "4221")]),
+    ("Foldscape", [("Kenya", 365, 920), ("Cera", 365, 920)]),
+    ("Thread Touch", [("Zeta + Embroidery", 680, 1700), ("Zeta", 515, 1290)]),
+    ("Cloud Sheer", [(n, list_rate(d), None) for n, d in CLOUD_SHEER]),
+]
+FIRST_SNO = 31                      # Drift Sheer 1-30 stay on the original page 1
+TIERRA = (350, None)                # 11 Dec: Neutral Notes Tierra Rs.350
 
-      * Cloud Sheer (16 designs) added to the Elite Edition after Thread Touch,
-        S.No 71-86.
-      * Premiere Texture-1 and -2 each list Cera Rs.365 / 920 and Clare Rs.285 / 720.
-      * Jute Craft RRP "990" set in Arial like every other cell (was Calibri).
+
+def correct_signature():
+    """Rebuilds the Osho Signature list from the original by stacking the original
+    table-row strips (same fonts, colours, lines and spacing) and writing only the text.
+
+      * Page 1 is the original page; Neutral Notes Tierra Rs.350 / RRP 880.
+      * Pages 2 onward follow SIG_BOOKS, serial numbers running on from 31.
     """
     src = pymupdf.open(SRC_SIG)
     bufs = {}
@@ -120,9 +165,8 @@ def correct_signature():
     fonts = {n: pymupdf.Font(fontbuffer=b) for n, b in bufs.items()}
 
     def font(s):
-        bold = "Bold" in s["font"]
-        name = "Arial-BoldMT" if bold else "ArialMT"
-        return name, fonts[name], 10.35 if s["font"].endswith("Calibri") else s["size"]
+        name = "Arial-BoldMT" if "Bold" in s["font"] else "ArialMT"
+        return name, fonts[name], s["size"]
 
     def edit(page, edits):
         replace(page, edits, font, fontbuffers=bufs)
@@ -132,90 +176,107 @@ def correct_signature():
     y_text = lambda k: row(k) + 1.9          # top of the text in row k
 
     def cell(page, k, x0):
-        """Span in row k whose left edge is at x0 (column)."""
         hits = [s for s in spans(page) if abs(s["bbox"][1] - y_text(k)) < 4
                 and abs(s["bbox"][0] - x0) < 3.5]
         if len(hits) != 1:
             raise ValueError(f"row {k} x {x0}: {len(hits)} spans on page {page.number}")
         return hits[0]
 
-    SNO, COLL, DESIGN, RATE = 101.5, 145.39, 230.09, 353.94
-
     def rrp_cell(page, k):
         hits = [s for s in spans(page) if abs(s["bbox"][1] - y_text(k)) < 4 and s["bbox"][0] > 470]
         assert len(hits) == 1, (page.number, k, hits)
         return hits[0]
 
+    SNO, COLL, DESIGN, RATE, HDR = 101.5, 145.39, 230.09, 353.94, 74.11
+
+    # ---- the row sequence after page 1
+    items, sno = [], FIRST_SNO
+    for coll, rows in SIG_BOOKS:
+        if coll is None:
+            items += [("blank",), ("elite",)]
+            continue
+        if coll != "Drift Sheer":                    # Drift Sheer header is on page 1
+            items.append(("hdr", coll))
+        short = "Premiere Texture" if coll.startswith("Premiere Texture") else coll
+        for design, rate, r in rows:
+            items.append(("row", sno, short, design, rate, r if r is not None else rrp(rate)))
+            sno += 1
+
+    # ---- templates: original page 2 rows 0-11 are data rows, these are headers
+    DATA_K = list(range(12))
+    HDR_K = [19, 24, 28, 32, 37, 39]       # clean header rows (14 touches the gold banner, 45 has a stray rule)
+    n_rows = sum(1 for i in items if i[0] == "row")
+    n_hdr = sum(1 for i in items if i[0] == "hdr")
+    n_copies = max(-(-n_rows // len(DATA_K)), -(-n_hdr // len(HDR_K)))
+
     work = pymupdf.open(SRC_SIG)
-    P1, P2 = 1, 2
-    work.fullcopy_page(P1)                         # pages 4, 5: copies of page 2 for
-    work.fullcopy_page(P1)                         # Cloud Sheer rows and header
-    A, D = work[P1], work[P2]                      # original pages 2 and 3, renumbered
-    B, C = work[3], work[4]
+    for _ in range(n_copies):
+        work.fullcopy_page(1)
+    copies = list(range(3, 3 + n_copies))
 
-    # original page 2 rows: 0-11 Drift Sheer 31-42, 12 blank, 13 ELITE, 14 Tweed hdr,
-    # 15-18 (43-46) ... 41 PT-1 hdr, 42 "62 .. 1", 43 PT-2 hdr, 44 "63 .. 2",
-    # 45 Natural hdr, 46 "64", 47 Foldscape hdr, 48 "65 Kenya"; table ends at row 49.
-    # original page 3 rows: 0 "66 Foldscape Cera", 1 Thread hdr, 2 "67", 3 "68", 4 blank,
-    # 5 TERMS, ...
-    # Cloud Sheer is an Elite Edition book: it follows Thread Touch, S.No 71-86.
-    first_cloud = 71
-    calibri = next(s for s in spans(A) if s["font"].endswith("Calibri"))
-    jute = find(A, "Rs. 395", calibri["bbox"][1])
-    edit(A, [(cell(A, 42, DESIGN), "Cera", "left"),                  # 62 PT-1 Cera
-             (cell(A, 44, DESIGN), "Clare", "left"),                 # 63 PT-1 Clare
-             (cell(A, 46, SNO), "66", "center"),                     # Natural Base
-             (cell(A, 48, SNO), "67", "center"),                     # Foldscape Kenya
-             (calibri, "990", "left", {"y": jute["origin"][1], "color": (0.2, 0.2, 0.2)})])
+    # page 1: Tierra
+    p1 = work[0]
+    tierra = find(p1, "Tierra")
+    y = tierra["bbox"][1]
+    rate, r = TIERRA
+    edit(p1, [(find(p1, "Rs. 330", y), f"Rs. {rate}", "right"),
+              (find(p1, "830", y), str(r if r is not None else rrp(rate)), "center")])
 
-    def cloud_row(page, k, i):
-        name, dealer = CLOUD_SHEER[i]
-        rate = list_rate(dealer)
-        return [(cell(page, k, SNO), str(first_cloud + i), "center"),
-                (cell(page, k, COLL), "Cloud Sheer", "left"),
-                (cell(page, k, DESIGN), name, "left"),
-                (cell(page, k, RATE), f"Rs. {rate}", "right"),
-                (rrp_cell(page, k), str(rrp(rate)), "center")]
+    # allocate a template slot to every item and collect the text edits per copy page
+    slots, per_page = [], {c: [] for c in copies}
+    di = hi = 0
+    for it in items:
+        if it[0] == "row":
+            c, k = copies[di // 12], DATA_K[di % 12]
+            di += 1
+            pg = work[c]
+            _, n, coll, design, rate, r = it
+            per_page[c] += [(cell(pg, k, SNO), str(n), "center"),
+                            (cell(pg, k, COLL), coll, "left"),
+                            (cell(pg, k, DESIGN), design, "left"),
+                            (cell(pg, k, RATE), f"Rs. {rate}", "right"),
+                            (rrp_cell(pg, k), str(r), "center")]
+        elif it[0] == "hdr":
+            c, k = copies[hi // len(HDR_K)], HDR_K[hi % len(HDR_K)]
+            hi += 1
+            per_page[c].append((cell(work[c], k, HDR), it[1], "left"))
+        else:
+            c, k = 1, {"blank": 12, "elite": 13}[it[0]]
+        slots.append((c, k))
+    for c, edits in per_page.items():
+        if edits:
+            edit(work[c], edits)
 
-    n = len(CLOUD_SHEER)
-    edits = [e for k in range(12) for e in cloud_row(B, k, k)]
-    edits += [(cell(B, 14, 74.11), "Cloud Sheer", "left"),
-              (cell(B, 42, SNO), "64", "center"), (cell(B, 42, DESIGN), "Cera", "left"),
-              (cell(B, 44, SNO), "65", "center"), (cell(B, 44, DESIGN), "Clare", "left")]
-    edit(B, edits)
-    edit(C, [e for k in range(n - 12) for e in cloud_row(C, k, 12 + k)])
-    edit(D, [(cell(D, 0, SNO), "68", "center"),
-             (cell(D, 2, SNO), "69", "center"),
-             (cell(D, 3, SNO), "70", "center")])
-
-    pa, pb, pc, pd = (p.number for p in (A, B, C, D))
-    seq = ([(pa, k) for k in range(42)]                       # Drift Sheer 31-42 ... PT-1 hdr
-           + [(pa, 42), (pa, 44), (pa, 43), (pb, 42), (pb, 44)]   # PT-1 Cera/Clare, PT-2 ...
-           + [(pa, k) for k in range(45, 49)]                 # Natural Theory 66, Foldscape 67
-           + [(pd, k) for k in range(4)]                      # 68 Cera, Thread Touch 69-70
-           + [(pb, 14)]                                       # Cloud Sheer header
-           + [(pb, k) for k in range(12)] + [(pc, k) for k in range(n - 12)])   # 71-86
-    per_page = 49
+    # ---- paginate: 49 table rows a page; no header left alone at a page foot;
+    # the last page also carries the blank row + TERMS & NOTES (original page 3, row 4 on)
+    PER_PAGE, TERMS_ROWS = 49, 6
+    pages, cur = [], []
+    for i, slot in enumerate(slots):
+        if len(cur) == PER_PAGE or (len(cur) == PER_PAGE - 1 and items[i][0] == "hdr"):
+            pages.append(cur)
+            cur = []
+        cur.append(slot)
+    pages.append(cur)
+    if len(pages[-1]) + TERMS_ROWS > PER_PAGE:
+        pages.append([])
 
     out = pymupdf.open()
     out.insert_pdf(work, from_page=0, to_page=0)
-    W, H = A.rect.width, A.rect.height
-    first, rest = seq[:per_page], seq[per_page:]
-
-    pg = out.new_page(width=W, height=H)
-    place(pg, work, pa, 0, row(0), 0)                         # page top, table top border
-    for i, (pn, k) in enumerate(first):
-        place(pg, work, pn, row(k), row(k + 1), row(i))
-    place(pg, work, pa, row(49), H, row(len(first)))          # table bottom border
-
-    pg = out.new_page(width=W, height=H)
-    place(pg, work, pd, 0, row(0), 0)
-    for i, (pn, k) in enumerate(rest):
-        place(pg, work, pn, row(k), row(k + 1), row(i))
-    place(pg, work, pd, row(4), H, row(len(rest)))            # blank row, terms & notes
+    W, H = work[1].rect.width, work[1].rect.height
+    for pi, strip in enumerate(pages):
+        last = pi == len(pages) - 1
+        pg = out.new_page(width=W, height=H)
+        place(pg, work, 1, 0, row(0), 0)                      # page top, table top border
+        for i, (c, k) in enumerate(strip):
+            place(pg, work, c, row(k), row(k + 1), row(i))
+        if last:
+            place(pg, work, 2, row(4), H, row(len(strip)))    # blank row, terms & notes
+        else:
+            place(pg, work, 1, row(49), H, row(len(strip)))   # table bottom border
 
     out.set_metadata(src.metadata)
     out.save(OUT_SIG, garbage=4, deflate=True)
+    return sno - 1
 
 
 # ---------------------------------------------------------------------------
@@ -286,7 +347,7 @@ def correct_textura():
 
 
 if __name__ == "__main__":
-    correct_signature()
+    last = correct_signature()
     correct_textura()
-    print("Wrote", OUT_SIG)
+    print("Wrote", OUT_SIG, f"(S.No 1-{last})")
     print("Wrote", OUT_TEX)
