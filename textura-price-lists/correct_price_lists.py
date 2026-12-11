@@ -14,6 +14,8 @@ Corrections
   * Textura Homes list: Cloud Sheer added as Elite Edition book 14 after
     Thread Touch; Your Price = the dealer cut rate on the Cloud Sheer card, Cut and
     Roll by the list's own rule.
+  * Textura Homes list, 11 Dec (see TX_BOOKS): the same book changes as the Osho
+    Signature list, at trade rates (Your Price).
   * Premiere Texture-1 and Premiere Texture-2 each list
         Cera  - Rate Rs. 365 / RRP 920
         Clare - Rate Rs. 285 / RRP 720
@@ -281,69 +283,105 @@ def correct_signature():
 
 # ---------------------------------------------------------------------------
 def correct_textura():
+    """Page 1 is the original (Crom -> Croma).  Page 2 onward is rebuilt from TX_BOOKS
+    with the original page-2 row strips, so fonts, lines and shading are unchanged."""
     src = pymupdf.open(SRC_TEX)
     helv = pymupdf.Font("helv")
     font = lambda s: ("helv", helv, s["size"])
 
     work = pymupdf.open(SRC_TEX)
-    work.fullcopy_page(1)                     # page 2 copy for Premiere Texture-2 rows
-    work.fullcopy_page(1)                     # page 2 copy for the Cloud Sheer rows
-    p1, p2, p2b, p2c = work[0], work[1], work[2], work[3]
-
+    p1 = work[0]
     replace(p1, [(find(p1, "Crom"), "Croma", "left")], font)
 
     row = lambda k: 51 + k * 17               # page 2: row k top (header is 34-51)
-    # rows 20 Cera(9), 21 Clare(9), 22 Natural(10), 23-24 Foldscape(11), 25-26 Thread(12), end 27
-    # Premiere Texture Cera / Clare: new Your Price; Cut and Roll follow the list's own
-    # rule (Cut = Your x 0.8075, Roll = Your x 0.7125, rounded) - matches every row.
-    def prices(page):
-        out = []
-        for k, (old, your) in {20: (("Rs.350", "Rs.283", "Rs.249"), 365),
-                               21: (("Rs.275", "Rs.222", "Rs.196"), 285)}.items():
-            new = (your, int(your * 0.8075 + 0.5), int(your * 0.7125 + 0.5))
-            out += [(find(page, o, row(k) + 1.9), f"Rs.{n}", "right") for o, n in zip(old, new)]
-        return out
 
-    pt = [s for s in spans(p2) if s["text"] == "Premiere Texture-1/2"]
-    replace(p2, [(pt[0], "Premiere Texture-1", "left"), (pt[1], "Premiere Texture-1", "left"),
-                 (find(p2, "10"), "11", "center")] + prices(p2)
-            + [(s, "12", "center") for s in spans(p2) if s["text"] == "11"]
-            + [(s, "13", "center") for s in spans(p2) if s["text"] == "12"], font)
-    pt = [s for s in spans(p2b) if s["text"] == "Premiere Texture-1/2"]
-    replace(p2b, [(pt[0], "Premiere Texture-2", "left"), (pt[1], "Premiere Texture-2", "left"),
-                  (find(p2b, "9", row(20) + 1.9), "10", "center"),
-                  (find(p2b, "9", row(21) + 1.9), "10", "center")] + prices(p2b), font)
-
-    # Cloud Sheer = Elite Edition book 14, after Thread Touch (rows 29-44 of the new
-    # page 2).  Your Price = the dealer cut rate on the Cloud Sheer card; Cut and Roll
-    # follow the list's rule above.  Rows 1-16 of the page-2 copy are the templates,
-    # which keeps the white / grey row stripes in step (29 - 1 = even).
     def cells(page, k):
         found = sorted((s for s in spans(page) if abs(s["bbox"][1] - (row(k) + 1.9)) < 3),
                        key=lambda s: s["bbox"][0])
         assert len(found) == 7, (k, [x["text"] for x in found])
         return found
-    edits = []
-    for i, (name, your) in enumerate(CLOUD_SHEER):
-        new = ["14", "Elite Edition", "Cloud Sheer", name, f"Rs.{your}",
+
+    # ---- page 2 onward, rebuilt from SIG-style data: (edition, book no, collection,
+    # [(design, your price)]).  Cut and Roll follow the list's own rule.  Rows are the
+    # original page-2 row strips (white / grey by book number, as the list shades them).
+    pages = textura_pages()
+    tmpl = {False: 1, True: 5}                # original page 2: row 1 white, row 5 grey
+    rows = [r for pg_rows in pages for r in pg_rows]
+    need = {g: sum(1 for r in rows if r[1] % 2 == 0) if g else sum(1 for r in rows if r[1] % 2)
+            for g in (False, True)}
+    base_n = work.page_count
+    n_copies = max(need.values())
+    for _ in range(n_copies):
+        work.fullcopy_page(1)
+    used = {False: 0, True: 0}
+    slots = []
+    for ed, book, coll, design, your in rows:
+        grey = book % 2 == 0
+        c = base_n + used[grey]
+        used[grey] += 1
+        pg = work[c]
+        k = tmpl[grey]
+        new = [str(book), ed, coll, design, f"Rs.{your}",
                f"Rs.{int(your * 0.8075 + 0.5)}", f"Rs.{int(your * 0.7125 + 0.5)}"]
         align = ["center", "left", "left", "left", "right", "right", "right"]
-        edits += list(zip(cells(p2c, 1 + i), new, align))
-    replace(p2c, edits, font)
-    n = len(CLOUD_SHEER)
+        replace(pg, list(zip(cells(pg, k), new, align)), font)
+        slots.append((c, k))
 
     out = pymupdf.open()
     out.insert_pdf(work, from_page=0, to_page=0)
-    W, H = p2.rect.width, p2.rect.height
-    pg = out.new_page(width=W, height=H)
-    place(pg, work, 1, 0, row(22), 0)                       # ... Premiere Texture-1 Cera, Clare
-    place(pg, work, 2, row(20), row(22), row(22))           # Premiere Texture-2 Cera, Clare
-    place(pg, work, 1, row(22), row(27), row(24))           # Natural Theory ... Thread Touch
-    place(pg, work, 3, row(1), row(1 + n), row(29))         # 14 Cloud Sheer (16 rows)
-    place(pg, work, 1, row(27), row(27) + 1, row(29 + n))   # table bottom line
+    W, H = work[1].rect.width, work[1].rect.height       # (page handles go stale on copy)
+    i = 0
+    for pg_rows in pages:
+        pg = out.new_page(width=W, height=H)
+        place(pg, work, 1, 0, row(0), 0)                     # page top + column header
+        for j in range(len(pg_rows)):
+            c, k = slots[i]
+            place(pg, work, c, row(k), row(k + 1), row(j))
+            i += 1
+        place(pg, work, 1, row(27), row(27) + 1, row(len(pg_rows)))   # table bottom line
 
     out.set_metadata(src.metadata)
     out.save(OUT_TEX, garbage=4, deflate=True)
+
+
+# Textura Homes list from Drift Sheer "Brill" (top of page 2) onward.  Your Price = the
+# trade (dealer) rate; the Osho Signature list rate is that plus its markup.
+TX_BOOKS = [
+    ("Millennium Edition", 8, "Drift Sheer", [("Brill", 370)]),
+    ("Elite Edition", 1, "Tweed Textures", [("Atom", 399), ("Basalt", 399), ("Mosaic", 399),
+                                           ("Overton", 399),
+                                           # 11 Dec: as Drift Sheer Coral / Waffle / Duke
+                                           ("Coral", 265), ("Waffle", 265), ("Duke", 240)]),
+    ("Elite Edition", 2, "Boucle Luxe", [("Eden", 425), ("Leon", 450), ("Alberta", 425),
+                                        ("Nordic", 475),
+                                        ("Aston", 270), ("Aston Stripe", 270)]),   # 11 Dec
+    ("Elite Edition", 3, "Woven Studio", [("Vienna", 399), ("Alaska", 450), ("Darwin", 450),
+                                         ("Intel", 175), ("Pulse", 299)]),          # 11 Dec
+    ("Elite Edition", 4, "Blackout 100", [("Lunar line", 450), ("Dusk", 450), ("Opaque", 499)]),
+    ("Elite Edition", 5, "Dark Drape", [("Belgium", 445), ("Pixel", 445)]),
+    # 11 Dec: Timber / Harbor - Signature Rs.335 less the list markup (no card rate given)
+    ("Elite Edition", 6, "Jute Craft", [("Timber", 320), ("Harbor", 320)]),
+    ("Elite Edition", 7, "Matt Fiber", [("Prestige", 475), ("Zeta", 490)]),          # 11 Dec
+    ("Elite Edition", 8, "Softline", [("Velvet", 365)]),
+    ("Elite Edition", 9, "Premiere Texture-1", [("Cera", 365), ("Clare", 285)]),
+    ("Elite Edition", 10, "Premiere Texture-2", [("Cera", 365), ("Clare", 285)]),
+    # 11 Dec: Natural Theory - the printed cut rates on the owner's card
+    ("Elite Edition", 11, "Natural Theory",
+     [(q, 375) for q in ("4207", "4223")]
+     + [(q, 425) for q in ("4201", "4203", "4204", "4206", "4208", "4209", "4211", "4212",
+                           "4214", "4215", "4217", "4219", "4220", "4222")]
+     + [(q, 199) for q in ("4216", "4218")]
+     + [(q, 249) for q in ("4202", "4205", "4210", "4213", "4221")]),
+    ("Elite Edition", 12, "Foldscape", [("Kenya", 350), ("Cera", 350)]),
+    ("Elite Edition", 13, "Thread Touch", [("Zeta + Embroidery", 650), ("Zeta", 490)]),
+    ("Elite Edition", 14, "Cloud Sheer", CLOUD_SHEER),
+]
+TX_ROWS_PER_PAGE = 45                         # page 2 rows 51 .. 816 under the header
+
+
+def textura_pages():
+    rows = [(ed, book, coll, d, y) for ed, book, coll, items in TX_BOOKS for d, y in items]
+    return [rows[i:i + TX_ROWS_PER_PAGE] for i in range(0, len(rows), TX_ROWS_PER_PAGE)]
 
 
 if __name__ == "__main__":
