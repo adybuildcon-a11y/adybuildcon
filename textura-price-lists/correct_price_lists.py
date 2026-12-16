@@ -14,6 +14,8 @@ Corrections
   * Textura Homes list: Cloud Sheer added as Elite Edition book 14 after
     Thread Touch; Your Price = the dealer cut rate on the Cloud Sheer card, Cut and
     Roll by the list's own rule.
+  * Osho Signature list, 16 Dec: every RRP = rate x 2.5 rounded up to 10 - Duke
+    ( Printed ) 640 -> 770, Leon 1175 -> 1180.
   * Textura Homes list, 11 Dec (see TX_BOOKS): the same book changes as the Osho
     Signature list, at trade rates (Your Price).
   * Premiere Texture-1 and Premiere Texture-2 each list
@@ -121,7 +123,7 @@ SIG_BOOKS = [
                         ("Overton", 415, 1040), ("Coral", 280, None), ("Waffle", 280, None),
                         ("Duke", 255, None)]),
     # 11 Dec: Boucle Luxe 6 fabrics - Aston, Aston Stripe Rs.285 added.
-    ("Boucle Luxe", [("Eden", 445, 1120), ("Leon", 470, 1175), ("Alberta", 445, 1120),
+    ("Boucle Luxe", [("Eden", 445, 1120), ("Leon", 470, None), ("Alberta", 445, 1120),
                      ("Nordic", 495, 1240), ("Aston", 285, None), ("Aston Stripe", 285, None)]),
     # 11 Dec: Woven Studio 5 fabrics - Intel Rs.190, Pulse Rs.315 added.
     ("Woven Studio", [("Vienna", 415, 1040), ("Alaska", 470, 1180), ("Darwin", 470, 1180),
@@ -216,13 +218,15 @@ def correct_signature():
         work.fullcopy_page(1)
     copies = list(range(3, 3 + n_copies))
 
-    # page 1: Tierra
+    # page 1: Tierra; 16 Dec: Duke ( Printed ) RRP 640 -> 770 (Rs.305 x 2.5, up to 10)
     p1 = work[0]
     tierra = find(p1, "Tierra")
     y = tierra["bbox"][1]
     rate, r = TIERRA
+    yd = find(p1, "Duke ( Printed )")["bbox"][1]
     edit(p1, [(find(p1, "Rs. 330", y), f"Rs. {rate}", "right"),
-              (find(p1, "830", y), str(r if r is not None else rrp(rate)), "center")])
+              (find(p1, "830", y), str(r if r is not None else rrp(rate)), "center"),
+              (find(p1, "640", yd), str(rrp(305)), "center")])
 
     # allocate a template slot to every item and collect the text edits per copy page
     slots, per_page = [], {c: [] for c in copies}

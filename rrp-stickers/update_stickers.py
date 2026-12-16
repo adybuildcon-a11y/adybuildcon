@@ -3,6 +3,9 @@
 Runs add_cloud_sheer.py first (original sheet + Cloud Sheer + Croma), then:
 
   * Neutral Notes   TIERRA Rs.830 -> Rs.880
+  * 16 Dec          Shade Script DUKE (PRINTED) Rs.640 -> Rs.770, Boucle Luxe LEON
+                    Rs.1175 -> Rs.1180 (every RRP = rate x 2.5, rounded up to 10);
+                    Corrected_RRP_Stickers_16_Dec.pdf = just those two stickers.
   * Boucle Luxe     6 models (+ ASTON, ASTON STRIPE Rs.720): large Elite size too, as
                     a 6th row would sit on the small sticker's cut line.
   * Woven Studio    + INTEL Rs.480, PULSE Rs.790
@@ -32,13 +35,14 @@ from add_cloud_sheer import DEJAVU_BOLD, NAVY, redact, spans
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = base.OUT
 OUT_CHANGED = os.path.join(HERE, "output", "Updated_RRP_Stickers_11_Dec.pdf")
+OUT_FIXED = os.path.join(HERE, "output", "Corrected_RRP_Stickers_16_Dec.pdf")
 
 SIZE, PITCH = 9.5, 12.3
 GREY = (0x8C / 255, 0x87 / 255, 0x78 / 255)
 
 TWEED = [("ATOM", 1040), ("BASALT", 1040), ("MOSAIC", 1040), ("OVERTON", 1040),
          ("CORAL", 700), ("WAFFLE", 700), ("DUKE", 640)]
-BOUCLE = [("EDEN", 1120), ("LEON", 1175), ("ALBERTA", 1120), ("NORDIC", 1240),
+BOUCLE = [("EDEN", 1120), ("LEON", 1180), ("ALBERTA", 1120), ("NORDIC", 1240),
           ("ASTON", 720), ("ASTON STRIPE", 720)]
 NATURAL = ([(q, 990) for q in ("4207", "4223")]
            + [(q, 1120) for q in ("4201", "4203", "4204", "4206", "4208", "4209", "4211",
@@ -58,6 +62,7 @@ SLOT = [pymupdf.Rect(c0, r0, c1, r1) for r0, r1 in ROWS for c0, c1 in COLS]
 
 TT_BOX = pymupdf.Rect(315, 40, 572, 240)        # Thread Touch sticker, page 2 (Elite)
 NEUTRAL_BOX = pymupdf.Rect(40, 283, 297, 509)   # Neutral Notes sticker, page 1
+SHADE_BOX = pymupdf.Rect(40, 527, 297, 752)     # Shade Script sticker, page 1
 PAD = (-1, -1, 1, 1)                            # take in the dashed outline
 
 
@@ -82,14 +87,17 @@ def main():
     src = pymupdf.open(base.SRC)
     doc = pymupdf.open(OUT)
 
-    # ---- page 1: Neutral Notes TIERRA
+    # ---- page 1: Neutral Notes TIERRA ₹880; 16 Dec: Shade Script DUKE (PRINTED) ₹770
     p1 = doc[0]
-    rows = rows_in(p1, NEUTRAL_BOX)
-    model, price = next(r for r in rows if r[0]["text"] == "TIERRA")
-    redact(p1, [price])
-    p1.insert_font(fontname="DJVB", fontfile=DEJAVU_BOLD)
-    p1.insert_text((price["bbox"][2] - font.text_length("₹880", SIZE), price["origin"][1]),
-                   "₹880", fontname="DJVB", fontfile=DEJAVU_BOLD, fontsize=SIZE, color=NAVY)
+    fix = []
+    for box, name, new in ((NEUTRAL_BOX, "TIERRA", "₹880"),
+                           (SHADE_BOX, "DUKE (PRINTED)", "₹770")):
+        model, price = next(r for r in rows_in(p1, box) if r[0]["text"] == name)
+        fix.append((price, new))
+    redact(p1, [price for price, _ in fix])
+    for price, new in fix:
+        p1.insert_text((price["bbox"][2] - font.text_length(new, SIZE), price["origin"][1]),
+                       new, fontname="DJVB", fontfile=DEJAVU_BOLD, fontsize=SIZE, color=NAVY)
 
     # ---- page 3: small Elite stickers, edited on a working copy of the original page
     wdoc = pymupdf.open(base.SRC)
@@ -201,6 +209,15 @@ def main():
     ch.set_metadata({**sheet.metadata, "title": "Osho Signature RRP Stickers - updated 11 Dec"})
     ch.save(OUT_CHANGED, garbage=4, deflate=True)
     print("Wrote", OUT_CHANGED)
+
+    # ---- 16 Dec corrections only: Shade Script (Duke Printed ₹770), Boucle Luxe (Leon ₹1180)
+    fx = pymupdf.open()
+    f = fx.new_page(width=W, height=H)
+    f.show_pdf_page(pymupdf.Rect(40, 40, 297, 265) + PAD, sheet, 0, clip=SHADE_BOX + PAD)
+    f.show_pdf_page(pymupdf.Rect(315, 40, 572, 240) + PAD, sheet, 3, clip=bl + PAD)
+    fx.set_metadata({**sheet.metadata, "title": "Osho Signature RRP Stickers - corrected 16 Dec"})
+    fx.save(OUT_FIXED, garbage=4, deflate=True)
+    print("Wrote", OUT_FIXED)
 
 
 if __name__ == "__main__":
