@@ -5,7 +5,7 @@ Runs add_cloud_sheer.py first (original sheet + Cloud Sheer + Croma), then:
   * Neutral Notes   TIERRA Rs.830 -> Rs.880
   * 16 Dec          Shade Script DUKE (PRINTED) Rs.640 -> Rs.770, Boucle Luxe LEON
                     Rs.1175 -> Rs.1180 (every RRP = rate x 2.5, rounded up to 10);
-                    Corrected_RRP_Stickers_16_Dec.pdf = just those two stickers.
+                    Corrected_RRP_Stickers_16_Dec.pdf = every changed or new sticker (9, Cloud Sheer included).
   * Boucle Luxe     6 models (+ ASTON, ASTON STRIPE Rs.720): large Elite size too, as
                     a 6th row would sit on the small sticker's cut line.
   * Woven Studio    + INTEL Rs.480, PULSE Rs.790
@@ -210,11 +210,23 @@ def main():
     ch.save(OUT_CHANGED, garbage=4, deflate=True)
     print("Wrote", OUT_CHANGED)
 
-    # ---- 16 Dec corrections only: Shade Script (Duke Printed ₹770), Boucle Luxe (Leon ₹1180)
+    # ---- every sticker changed since the original sheet: Neutral Notes, Shade Script
+    # (corrections) and the books with new fabrics - Tweed Textures, Boucle Luxe,
+    # Woven Studio, Jute Craft, Matt Fiber, Natural Theory - and Cloud Sheer (new book)
     fx = pymupdf.open()
     f = fx.new_page(width=W, height=H)
-    f.show_pdf_page(pymupdf.Rect(40, 40, 297, 265) + PAD, sheet, 0, clip=SHADE_BOX + PAD)
-    f.show_pdf_page(pymupdf.Rect(315, 40, 572, 240) + PAD, sheet, 3, clip=bl + PAD)
+    f.show_pdf_page(pymupdf.Rect(40, 40, 297, 265) + PAD, sheet, 0, clip=NEUTRAL_BOX + PAD)
+    f.show_pdf_page(pymupdf.Rect(315, 40, 572, 265) + PAD, sheet, 0, clip=SHADE_BOX + PAD)
+    f.show_pdf_page(pymupdf.Rect(40, 283, 297, 483) + PAD, sheet, 3, clip=tw + PAD)
+    f.show_pdf_page(pymupdf.Rect(315, 283, 572, 483) + PAD, sheet, 3, clip=bl + PAD)
+    g = fx.new_page(width=W, height=H)
+    g.show_pdf_page(pymupdf.Rect(40, 40, 297, 340) + PAD, sheet, 3, clip=nt + PAD)
+    g.show_pdf_page(pymupdf.Rect(315, 40, 572, 340) + PAD, sheet, 1,      # Cloud Sheer,
+                    clip=base.FREE_BOX + PAD)                             # added earlier
+    for col, s in zip(COLS, SMALL_ADD):                   # Woven Studio, Jute Craft, Matt Fiber
+        r = SLOT[s] + PAD
+        g.show_pdf_page(pymupdf.Rect(col[0], 358, col[0] + r.width, 358 + r.height)
+                        + (-1, -1, -1, -1), wdoc, 2, clip=r)
     fx.set_metadata({**sheet.metadata, "title": "Osho Signature RRP Stickers - corrected 16 Dec"})
     fx.save(OUT_FIXED, garbage=4, deflate=True)
     print("Wrote", OUT_FIXED)
