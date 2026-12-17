@@ -21,20 +21,21 @@ SIGN = "\nRegards,\n{Your Name}\nOsho Decor"
 T = [
     ("New parties & enquiries", "Welcome – new party", "/welcome",
      "Same day the party's account is created in the CRM.",
-     "Dear {Party Name} ji,\n"
-     "Welcome to the *Osho Decor* family. Your account is now active with us.\n\n"
+     "Dear {Contact Name} ji,\n"
+     "Thank you for partnering with *Osho Decor*. *M/s {Firm Name}* is now registered "
+     "as our trade partner.\n\n"
      "• Party code: *{Party Code}*\n"
      "• Your contact person: {Your Name}, {Mobile}\n"
      "• Payment terms: {Credit Days} days\n\n"
-     "We supply curtain and blackout fabrics from our Panipat and Surat warehouses. "
-     "Share your requirement anytime – we are happy to help.\n\n"
-     "Thank you for choosing us.\n" + SIGN),
+     "Our trade price list is attached. We supply curtain and blackout fabrics from our "
+     "Panipat and Surat warehouses – share your requirement anytime.\n\n"
+     "We look forward to a long business association.\n" + SIGN),
 
     ("New parties & enquiries", "Enquiry / order query", "/enquiry",
      "Reply to any enquiry within 2 working hours.",
-     "Dear {Party Name} ji,\n"
+     "Dear {Contact Name} ji,\n"
      "Thank you for your enquiry for *{Article} – {Shade}*.\n\n"
-     "• Rate: *₹{Rate}/mtr* (GST extra)\n"
+     "• Trade rate: *₹{Rate}/mtr* (GST extra)\n"
      "• Width: {Width} inch\n"
      "• Stock available: {Qty} mtr\n"
      "• Dispatch: {Days} working days\n\n"
@@ -42,7 +43,7 @@ T = [
 
     ("Orders & delivery", "Order created", "/ordercreated",
      "As soon as the order is entered in the system.",
-     "Dear {Party Name} ji,\n"
+     "Dear {Contact Name} ji,\n"
      "Thank you for your order. It has been booked in our system.\n\n"
      "• Order no.: *{Order No.}*\n"
      "• Article / shade: {Article} – {Shade}\n"
@@ -51,7 +52,7 @@ T = [
 
     ("Orders & delivery", "Order confirmation", "/confirm",
      "When stock is allocated and the dispatch date is fixed.",
-     "Dear {Party Name} ji,\n"
+     "Dear {Contact Name} ji,\n"
      "Your order *{Order No.}* is confirmed.\n\n"
      "• {Article} – {Shade}: {Qty} mtr @ ₹{Rate}/mtr\n"
      "• Lot no.: {Lot No.}\n"
@@ -61,7 +62,7 @@ T = [
 
     ("Orders & delivery", "Dispatch & delivery time", "/dispatch",
      "On the day of dispatch, with the invoice and LR copy.",
-     "Dear {Party Name} ji,\n"
+     "Dear {Contact Name} ji,\n"
      "Your order *{Order No.}* has been dispatched today.\n\n"
      "• Transport: {Transporter}\n"
      "• LR / docket no.: {LR No.}\n"
@@ -72,14 +73,14 @@ T = [
 
     ("Orders & delivery", "Delivery delay", "/delay",
      "The moment a delay is known – before the party asks.",
-     "Dear {Party Name} ji,\n"
+     "Dear {Contact Name} ji,\n"
      "We regret to inform you that your order *{Order No.}* is delayed due to {Reason}.\n\n"
      "New expected dispatch: *{New Date}*\n\n"
      "We sincerely apologise for the inconvenience and will keep you updated.\n" + SIGN),
 
     ("Stock & production", "Not available at Panipat / Surat warehouse", "/warehouse",
      "When the article is not at the warehouse the order would ship from.",
-     "Dear {Party Name} ji,\n"
+     "Dear {Contact Name} ji,\n"
      "*{Article} – {Shade}* is currently not available at our {Panipat / Surat} warehouse.\n\n"
      "• Available at our {Other} warehouse – dispatch in *{Days} days*\n"
      "• Similar shade in stock: {Alternative}\n\n"
@@ -87,7 +88,7 @@ T = [
 
     ("Stock & production", "Out of stock update", "/outofstock",
      "When an ordered or enquired article runs out.",
-     "Dear {Party Name} ji,\n"
+     "Dear {Contact Name} ji,\n"
      "An update on *{Article} – {Shade}*: it is currently out of stock.\n\n"
      "• Fresh stock expected: *{Date}*\n"
      "• Similar options in stock: {Alternatives}\n\n"
@@ -95,7 +96,7 @@ T = [
 
     ("Stock & production", "Machine fault – weaving / dyeing", "/production",
      "When a weaving or dyeing breakdown affects a party's order.",
-     "Dear {Party Name} ji,\n"
+     "Dear {Contact Name} ji,\n"
      "Due to a technical issue in our {weaving / dyeing} unit, production of "
      "*{Article}* is delayed for a few days.\n\n"
      "Your order *{Order No.}* is now expected by *{New Date}*.\n\n"
@@ -104,16 +105,16 @@ T = [
 
     ("Payments", "Payment reminder", "/payreminder",
      "3 days before the due date, and again on the due date.",
-     "Dear {Party Name} ji,\n"
+     "Dear {Contact Name} ji,\n"
      "Greetings from Osho Decor.\n\n"
      "This is a gentle reminder that *₹{Amount}* against invoice *{Invoice No.}* "
-     "dated {Invoice Date} is due on *{Due Date}*.\n\n"
+     "dated {Invoice Date} (M/s {Firm Name}) is due on *{Due Date}*.\n\n"
      "Bank / UPI details: {Bank Details}\n\n"
      "Thank you for your continued support.\n" + SIGN),
 
     ("Payments", "No response – payment follow-up", "/payfollowup",
      "7 days after the due date with no reply or payment. Call the same day.",
-     "Dear {Party Name} ji,\n"
+     "Dear {Contact Name} ji,\n"
      "We have tried to reach you regarding the pending payment of *₹{Amount}* "
      "(invoice {Invoice No.}).\n\n"
      "We understand you may be busy. Kindly share a convenient time to talk, or the "
@@ -122,8 +123,8 @@ T = [
 
     ("Payments", "30 days overdue – total outstanding", "/overdue",
      "When any bill crosses 30 days. Attach the ledger statement.",
-     "Dear {Party Name} ji,\n"
-     "As per our records, your account shows:\n\n"
+     "Dear {Contact Name} ji,\n"
+     "As per our records, the account of *M/s {Firm Name}* shows:\n\n"
      "• Overdue (30+ days): *₹{Overdue Amount}*\n"
      "• Total outstanding: *₹{Total Outstanding}*\n\n"
      "Statement attached. We request you to clear the overdue amount by *{Date}*.\n"
@@ -132,7 +133,7 @@ T = [
 
     ("Payments", "Fabric on hold – dues pending", "/hold",
      "A new order is ready but the party has overdue dues.",
-     "Dear {Party Name} ji,\n"
+     "Dear {Contact Name} ji,\n"
      "Your order *{Order No.}* is packed and ready.\n\n"
      "As per our credit policy, dispatch is on hold due to an overdue amount of "
      "*₹{Overdue Amount}* (total outstanding ₹{Total Outstanding}).\n\n"
@@ -141,7 +142,7 @@ T = [
 
     ("After-sales & relationship", "Return – lot variation / wrong article", "/return",
      "When a party reports lot variation or a wrong article.",
-     "Dear {Party Name} ji,\n"
+     "Dear {Contact Name} ji,\n"
      "We are sorry for the trouble with order *{Order No.}* ({lot variation / wrong article}).\n\n"
      "Kindly share photos of the fabric with the roll tag and lot number, and keep the "
      "material uncut.\n\n"
@@ -150,17 +151,17 @@ T = [
 
     ("After-sales & relationship", "Inactive party", "/inactive",
      "No order for 60 days. Send once; follow with a call after 7 days.",
-     "Dear {Party Name} ji,\n"
+     "Dear {Contact Name} ji,\n"
      "Greetings from Osho Decor. It has been a while since your last order, and we "
      "would love to serve you again.\n\n"
      "We have added new collections: *{New Collections}*.\n\n"
-     "Shall we send you our latest catalogue and price list? Samples are also "
-     "available on request.\n" + SIGN),
+     "Shall we send you our latest trade price list and sample books? Our team can "
+     "also visit your store.\n" + SIGN),
 ]
 
 RULES = [
     ("Reply fast", "Every message answered within 2 working hours (10 AM – 8 PM, Mon – Sat)."),
-    ("Name first", "Start with “Dear {Party Name} ji” – never “Hi” or no greeting."),
+    ("Name first", "Greet the owner: “Dear {Contact Name} ji”. Use the firm name (M/s …) on payment messages."),
     ("Short & clear", "One message, one topic. Amounts, dates and order numbers in *bold*."),
     ("Show proof", "Attach the invoice, ledger statement, LR copy or photos with the message."),
     ("Bad news early", "Inform delays, stock-outs and holds before the party has to ask."),
@@ -178,7 +179,7 @@ LADDER = [
     ("45+ days", "Proprietor calls the party", "call"),
 ]
 
-PLACEHOLDERS = ["{Party Name}", "{Your Name}", "{Mobile}", "{Party Code}", "{Order No.}",
+PLACEHOLDERS = ["{Contact Name}", "{Firm Name}", "{Your Name}", "{Mobile}", "{Party Code}", "{Order No.}",
                 "{Invoice No.}", "{Amount}", "{Due Date}", "{Article}", "{Shade}", "{Qty}",
                 "{Rate}", "{Lot No.}", "{LR No.}"]
 
@@ -283,9 +284,9 @@ line-height:1.45;position:relative;border:1px solid var(--waL)}}
     page1 = f"""
 <div class="top"><img src="{LOGO}" alt="Osho Decor">
 <div class="t"><h1>CRM &amp; WhatsApp Message Guide</h1>
-<p>How we look after our parties · 15 ready-to-send templates</p></div></div>
+<p>For our B2B trade parties – dealers &amp; furnishing stores · 15 templates</p></div></div>
 
-<h2>How we look after our parties</h2>
+<h2>How we look after our trade parties</h2>
 <div class="rules">{rules}</div>
 
 <h2>Payment follow-up – what to send, when</h2>
