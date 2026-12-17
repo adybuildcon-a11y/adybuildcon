@@ -6,18 +6,16 @@ NEW PARTIES & ENQUIRIES
 ============================================================
 
 1. Welcome – new party   [Quick Reply shortcut: /welcome]
-Send: Same day the party's account is created in the CRM.
+Send: Same day the party is created in the CRM.
 ------------------------------------------------------------
 Dear {Contact Name} ji,
-Thank you for partnering with *Osho Decor*. *M/s {Firm Name}* is now registered as our trade partner.
+Welcome to *Osho Decor*. *M/s {Firm Name}* is now registered with us.
 
 • Party code: *{Party Code}*
-• Your contact person: {Your Name}, {Mobile}
+• Your contact: {Your Name}, {Mobile}
 • Payment terms: {Credit Days} days
 
-Our trade price list is attached. We supply curtain and blackout fabrics from our Panipat and Surat warehouses – share your requirement anytime.
-
-We look forward to a long business association.
+Our price list is attached. Send us your order anytime.
 
 Regards,
 {Your Name}
@@ -25,17 +23,17 @@ Osho Decor
 
 
 2. Enquiry / order query   [Quick Reply shortcut: /enquiry]
-Send: Reply to any enquiry within 2 working hours.
+Send: Reply to every enquiry within 2 working hours.
 ------------------------------------------------------------
 Dear {Contact Name} ji,
-Thank you for your enquiry for *{Article} – {Shade}*.
+Thank you for your enquiry. Details for *{Article} – {Shade}*:
 
-• Trade rate: *₹{Rate}/mtr* (GST extra)
+• Rate: *₹{Rate}/mtr* + GST
 • Width: {Width} inch
-• Stock available: {Qty} mtr
-• Dispatch: {Days} working days
+• Stock: {Qty} mtr
+• Dispatch: in {Days} days
 
-Please confirm the quantity and shade, and we will book your order.
+Please confirm the quantity to book your order.
 
 Regards,
 {Your Name}
@@ -50,13 +48,12 @@ ORDERS & DELIVERY
 Send: As soon as the order is entered in the system.
 ------------------------------------------------------------
 Dear {Contact Name} ji,
-Thank you for your order. It has been booked in our system.
+Thank you for your order. We have booked it.
 
 • Order no.: *{Order No.}*
-• Article / shade: {Article} – {Shade}
-• Quantity: {Qty} mtr
+• {Article} – {Shade}: {Qty} mtr
 
-We will share the confirmation and dispatch date shortly.
+We will send you the dispatch date soon.
 
 Regards,
 {Your Name}
@@ -64,17 +61,17 @@ Osho Decor
 
 
 4. Order confirmation   [Quick Reply shortcut: /confirm]
-Send: When stock is allocated and the dispatch date is fixed.
+Send: When stock is ready and the dispatch date is fixed.
 ------------------------------------------------------------
 Dear {Contact Name} ji,
 Your order *{Order No.}* is confirmed.
 
 • {Article} – {Shade}: {Qty} mtr @ ₹{Rate}/mtr
 • Lot no.: {Lot No.}
-• Dispatch from: {Panipat / Surat} warehouse
-• Expected dispatch: *{Dispatch Date}*
+• Dispatch from: {Panipat / Surat}
+• Dispatch date: *{Dispatch Date}*
 
-Kindly reply *OK* to proceed.
+Please reply *OK* to go ahead.
 
 Regards,
 {Your Name}
@@ -82,17 +79,17 @@ Osho Decor
 
 
 5. Dispatch & delivery time   [Quick Reply shortcut: /dispatch]
-Send: On the day of dispatch, with the invoice and LR copy.
+Send: On the day of dispatch, with the bill and LR copy.
 ------------------------------------------------------------
 Dear {Contact Name} ji,
 Your order *{Order No.}* has been dispatched today.
 
 • Transport: {Transporter}
-• LR / docket no.: {LR No.}
-• Rolls / bales: {Count}
-• Expected delivery: *{Delivery Date}* ({Days} days)
+• LR no.: {LR No.}
+• Rolls: {Count}
+• Expected delivery: *{Delivery Date}*
 
-Invoice attached. Kindly check the goods on receipt and inform us of any issue within 48 hours.
+Bill attached. Please check the goods and tell us about any problem within 2 days.
 
 Regards,
 {Your Name}
@@ -100,14 +97,14 @@ Osho Decor
 
 
 6. Delivery delay   [Quick Reply shortcut: /delay]
-Send: The moment a delay is known – before the party asks.
+Send: As soon as you know of a delay – before the party asks.
 ------------------------------------------------------------
 Dear {Contact Name} ji,
-We regret to inform you that your order *{Order No.}* is delayed due to {Reason}.
+Sorry, your order *{Order No.}* is delayed due to {Reason}.
 
-New expected dispatch: *{New Date}*
+New dispatch date: *{New Date}*
 
-We sincerely apologise for the inconvenience and will keep you updated.
+We will keep you updated. Thank you for your patience.
 
 Regards,
 {Your Name}
@@ -119,15 +116,15 @@ STOCK & PRODUCTION
 ============================================================
 
 7. Not available at Panipat / Surat warehouse   [Quick Reply shortcut: /warehouse]
-Send: When the article is not at the warehouse the order would ship from.
+Send: When the fabric is not at the warehouse the order ships from.
 ------------------------------------------------------------
 Dear {Contact Name} ji,
-*{Article} – {Shade}* is currently not available at our {Panipat / Surat} warehouse.
+*{Article} – {Shade}* is not available at our {Panipat / Surat} warehouse right now.
 
-• Available at our {Other} warehouse – dispatch in *{Days} days*
-• Similar shade in stock: {Alternative}
+• We can send it from our {Other} warehouse in *{Days} days*, or
+• A similar shade is in stock: {Alternative}
 
-Please let us know which option suits you.
+Please tell us which you prefer.
 
 Regards,
 {Your Name}
@@ -135,15 +132,15 @@ Osho Decor
 
 
 8. Out of stock update   [Quick Reply shortcut: /outofstock]
-Send: When an ordered or enquired article runs out.
+Send: When an ordered or enquired fabric runs out.
 ------------------------------------------------------------
 Dear {Contact Name} ji,
-An update on *{Article} – {Shade}*: it is currently out of stock.
+*{Article} – {Shade}* is out of stock right now.
 
-• Fresh stock expected: *{Date}*
-• Similar options in stock: {Alternatives}
+• New stock expected: *{Date}*
+• Similar options: {Alternatives}
 
-Shall we reserve your quantity from the fresh lot, or send an alternative?
+Should we book your quantity from the new stock, or send a similar option?
 
 Regards,
 {Your Name}
@@ -151,14 +148,14 @@ Osho Decor
 
 
 9. Machine fault – weaving / dyeing   [Quick Reply shortcut: /production]
-Send: When a weaving or dyeing breakdown affects a party's order.
+Send: When a weaving or dyeing machine problem delays an order.
 ------------------------------------------------------------
 Dear {Contact Name} ji,
-Due to a technical issue in our {weaving / dyeing} unit, production of *{Article}* is delayed for a few days.
+Due to a machine problem in our {weaving / dyeing} unit, *{Article}* is delayed.
 
-Your order *{Order No.}* is now expected by *{New Date}*.
+Your order *{Order No.}* will now be dispatched by *{New Date}*.
 
-Our team is working on priority. We apologise for the inconvenience and thank you for your patience.
+Sorry for the delay. Our team is working to fix it quickly.
 
 Regards,
 {Your Name}
@@ -173,13 +170,11 @@ PAYMENTS
 Send: 3 days before the due date, and again on the due date.
 ------------------------------------------------------------
 Dear {Contact Name} ji,
-Greetings from Osho Decor.
+A friendly reminder: payment of *₹{Amount}* for bill *{Invoice No.}* (M/s {Firm Name}) is due on *{Due Date}*.
 
-This is a gentle reminder that *₹{Amount}* against invoice *{Invoice No.}* dated {Invoice Date} (M/s {Firm Name}) is due on *{Due Date}*.
+Bank / UPI: {Bank Details}
 
-Bank / UPI details: {Bank Details}
-
-Thank you for your continued support.
+Thank you.
 
 Regards,
 {Your Name}
@@ -187,14 +182,14 @@ Osho Decor
 
 
 11. No response – payment follow-up   [Quick Reply shortcut: /payfollowup]
-Send: 7 days after the due date with no reply or payment. Call the same day.
+Send: 7 days after the due date with no reply. Also call the same day.
 ------------------------------------------------------------
 Dear {Contact Name} ji,
-We have tried to reach you regarding the pending payment of *₹{Amount}* (invoice {Invoice No.}).
+We have been trying to reach you about the pending payment of *₹{Amount}* (bill {Invoice No.}).
 
-We understand you may be busy. Kindly share a convenient time to talk, or the expected payment date, so we can update our records.
+Please let us know when we can expect the payment, or a good time to call.
 
-Looking forward to your reply.
+Thank you.
 
 Regards,
 {Your Name}
@@ -202,16 +197,16 @@ Osho Decor
 
 
 12. 30 days overdue – total outstanding   [Quick Reply shortcut: /overdue]
-Send: When any bill crosses 30 days. Attach the ledger statement.
+Send: When any bill is more than 30 days old. Attach the statement.
 ------------------------------------------------------------
 Dear {Contact Name} ji,
-As per our records, the account of *M/s {Firm Name}* shows:
+Account update for *M/s {Firm Name}*:
 
-• Overdue (30+ days): *₹{Overdue Amount}*
+• Overdue (more than 30 days): *₹{Overdue Amount}*
 • Total outstanding: *₹{Total Outstanding}*
 
-Statement attached. We request you to clear the overdue amount by *{Date}*.
-If already paid, please share the payment details so we can update our records.
+Statement attached. Please clear the overdue amount by *{Date}*.
+If already paid, please send us the payment details.
 
 Regards,
 {Your Name}
@@ -219,14 +214,14 @@ Osho Decor
 
 
 13. Fabric on hold – dues pending   [Quick Reply shortcut: /hold]
-Send: A new order is ready but the party has overdue dues.
+Send: A new order is ready but the party has overdue payment.
 ------------------------------------------------------------
 Dear {Contact Name} ji,
-Your order *{Order No.}* is packed and ready.
+Your order *{Order No.}* is ready.
 
-As per our credit policy, dispatch is on hold due to an overdue amount of *₹{Overdue Amount}* (total outstanding ₹{Total Outstanding}).
+As per our credit policy, we can dispatch it once the overdue payment of *₹{Overdue Amount}* is cleared.
 
-We will dispatch within 24 hours of receiving the payment. We value our association and thank you for your cooperation.
+We will dispatch within 24 hours of payment. Thank you for your support.
 
 Regards,
 {Your Name}
@@ -241,11 +236,11 @@ AFTER-SALES & RELATIONSHIP
 Send: When a party reports lot variation or a wrong article.
 ------------------------------------------------------------
 Dear {Contact Name} ji,
-We are sorry for the trouble with order *{Order No.}* ({lot variation / wrong article}).
+Sorry for the problem with order *{Order No.}* ({lot variation / wrong article}).
 
-Kindly share photos of the fabric with the roll tag and lot number, and keep the material uncut.
+Please send photos of the fabric with the roll tag. Please do not cut the fabric.
 
-We will arrange the {replacement / pickup / credit note} within *{Days} working days*. Thank you for bringing this to our notice.
+We will arrange a {replacement / pickup / credit note} within *{Days} days*.
 
 Regards,
 {Your Name}
@@ -253,14 +248,14 @@ Osho Decor
 
 
 15. Inactive party   [Quick Reply shortcut: /inactive]
-Send: No order for 60 days. Send once; follow with a call after 7 days.
+Send: No order for 60 days. Send once, then call after 7 days.
 ------------------------------------------------------------
 Dear {Contact Name} ji,
-Greetings from Osho Decor. It has been a while since your last order, and we would love to serve you again.
+We have not received an order from you for some time. We would be happy to serve you again.
 
-We have added new collections: *{New Collections}*.
+New collections: *{New Collections}*
 
-Shall we send you our latest trade price list and sample books? Our team can also visit your store.
+Shall we send you our new price list and sample books?
 
 Regards,
 {Your Name}
