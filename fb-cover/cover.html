@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Osho Decor – Facebook cover</title>
+<style>
+@font-face{font-family:PP;src:url(../festival-posts/assets/fonts/Poppins-Light.ttf);font-weight:300}
+@font-face{font-family:PP;src:url(../festival-posts/assets/fonts/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:PP;src:url(../festival-posts/assets/fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:PP;src:url(../festival-posts/assets/fonts/Poppins-SemiBold.ttf);font-weight:600}
+:root{--plum:#22122E;--pink:#E20886;--ivory:#FBF6EE;--muted:#6B6170;--line:#E9DFD3}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1640px;height:624px;overflow:hidden;background:var(--ivory)}
+body{font-family:PP,sans-serif;color:var(--plum);position:relative}
+/* hanging fabric strips at both edges (outside the mobile-safe centre) */
+.drape{position:absolute;top:26px;bottom:0;width:300px;display:flex}
+.drape.l{left:0} .drape.r{right:0}
+.drape i{flex:1;height:100%;position:relative}
+.drape i:after{content:"";position:absolute;inset:0;
+background:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.05) 22%,rgba(255,255,255,.22) 48%,rgba(0,0,0,.04) 72%,rgba(0,0,0,.3) 100%)}
+.drape.l{-webkit-mask:linear-gradient(90deg,#000 62%,transparent 100%)}
+.drape.r{-webkit-mask:linear-gradient(270deg,#000 62%,transparent 100%)}
+/* rod */
+.rod{position:absolute;top:18px;height:10px;width:300px;border-radius:5px;box-shadow:0 2px 3px rgba(0,0,0,.25);z-index:2;
+background:linear-gradient(#3a2a44,#1a0f22)}
+.rod.l{left:0} .rod.r{right:0}
+.c{position:absolute;left:290px;right:290px;top:0;bottom:0;display:flex;flex-direction:column;
+align-items:center;justify-content:center;text-align:center}
+.logo{width:470px;margin-bottom:30px}
+h1{font-weight:600;font-size:60px;line-height:1.05;letter-spacing:-.5px}
+h1 span{color:var(--pink)}
+.sub{margin-top:14px;font-size:24px;font-weight:500;letter-spacing:5px;text-transform:uppercase;color:var(--muted)}
+.sub b{color:var(--pink);font-weight:600;margin:0 10px}
+.facts{display:flex;gap:16px;margin-top:30px}
+.facts div{border:2px solid var(--line);background:#fff;border-radius:40px;padding:9px 24px;
+font-size:22px;font-weight:500;white-space:nowrap}
+.facts div b{color:var(--pink);font-weight:600}
+.contact{margin-top:28px;font-size:24px;font-weight:500;color:var(--plum);letter-spacing:.5px}
+.contact .dot{color:var(--pink);margin:0 12px}
+</style></head>
+<body>
+<div class="drape l" id="L"></div><div class="drape r" id="R"></div>
+<div class="rod l"></div><div class="rod r"></div>
+<div class="c">
+  <img class="logo" src="../festival-posts/assets/osho-decor-logo.png" alt="Osho Decor">
+  <h1>Curtain &amp; <span>Blackout</span> Fabrics</h1>
+  <div class="sub">Manufacturer<b>·</b>Wholesale Supplier<b>·</b>Since 1994</div>
+  <div class="facts">
+    <div><b>1,500+</b> furnishing stores</div>
+    <div>Wide colour range</div>
+    <div>Ready stock</div>
+  </div>
+  <div class="contact">Delhi<span class="dot">•</span>Panipat<span class="dot">•</span>Surat<span class="dot">|</span>+91 98105 59026</div>
+</div>
+<script>
+const warm=['#6D1A3B','#A3283E','#C9473F','#E8594C','#E7A93A','#B5A43A','#7D8A3A','#C7B79A','#E20886'];
+const cool=['#E20886','#B84A9A','#5C3A8A','#3D3A8C','#6AA6D6','#2FA4B0','#2F6B5E','#7A5A7A','#243552'];
+for(const [id,cols] of [['L',warm],['R',cool]]){
+  const el=document.getElementById(id);
+  for(const c of cols){const i=document.createElement('i');i.style.background=c;el.appendChild(i);}
+}
+</script>
+</body></html>
