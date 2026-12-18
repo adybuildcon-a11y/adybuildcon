@@ -114,6 +114,18 @@ T = [
      "We would be happy to reserve your quantity from the fresh lot or send an alternative. "
      "Kindly share your preference.\n" + SIGN_SALES),
 
+    ("Stock & production", "Alternative article suggestion", "/alternative",
+     "When an article is out of stock – offer the nearest matching article in ready stock.",
+     "*Best Alternative for Your Order*\n\n" + HELLO +
+     "As *{Article} – {Shade}* is currently out of stock, our team has selected the nearest "
+     "matching article for you:\n\n"
+     "• Suggested article: *{Alternative Article} – {Shade}*\n"
+     "• Closest match in: {colour / texture / weight}\n"
+     "• Rate: *₹{Rate}/mtr* (GST extra)\n"
+     "• Available stock: {Qty} mtr – ready for dispatch\n\n"
+     "Photos and a sample swatch are attached for your approval. Kindly confirm, and we will "
+     "book your order right away.\n" + SIGN_SALES),
+
     ("Stock & production", "Machine fault – weaving / dyeing", "/production",
      "When a weaving or dyeing machine problem delays an order.",
      "*Production Update*\n\n" + HELLO +
@@ -312,7 +324,7 @@ line-height:1.45;position:relative;border:1px solid var(--waL)}}
     page1 = f"""
 <div class="top"><img src="{LOGO}" alt="Osho Decor">
 <div class="t"><h1>CRM &amp; WhatsApp Message Guide</h1>
-<p>For our B2B trade parties – dealers &amp; furnishing stores · 15 templates</p></div></div>
+<p>For our B2B trade parties – dealers &amp; furnishing stores · {len(T)} templates</p></div></div>
 
 <h2>How we look after our trade parties</h2>
 <div class="rules">{rules}</div>

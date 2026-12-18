@@ -185,7 +185,29 @@ Regards,
 Team Osho
 
 
-9. Machine fault – weaving / dyeing   [Quick Reply shortcut: /production]
+9. Alternative article suggestion   [Quick Reply shortcut: /alternative]
+Send: When an article is out of stock – offer the nearest matching article in ready stock.
+------------------------------------------------------------
+*Best Alternative for Your Order*
+
+Dear Business Partner,
+
+Greetings from Osho International!
+
+As *{Article} – {Shade}* is currently out of stock, our team has selected the nearest matching article for you:
+
+• Suggested article: *{Alternative Article} – {Shade}*
+• Closest match in: {colour / texture / weight}
+• Rate: *₹{Rate}/mtr* (GST extra)
+• Available stock: {Qty} mtr – ready for dispatch
+
+Photos and a sample swatch are attached for your approval. Kindly confirm, and we will book your order right away.
+
+Regards,
+Team Osho
+
+
+10. Machine fault – weaving / dyeing   [Quick Reply shortcut: /production]
 Send: When a weaving or dyeing machine problem delays an order.
 ------------------------------------------------------------
 *Production Update*
@@ -208,7 +230,7 @@ Team Osho
 PAYMENTS
 ============================================================
 
-10. Payment reminder   [Quick Reply shortcut: /payreminder]
+11. Payment reminder   [Quick Reply shortcut: /payreminder]
 Send: Day 25 of the credit period, and again on the due date (day 30).
 ------------------------------------------------------------
 Dear Business Partner,
@@ -235,7 +257,7 @@ Regards,
 Team Osho
 
 
-11. No response – payment follow-up   [Quick Reply shortcut: /payfollowup]
+12. No response – payment follow-up   [Quick Reply shortcut: /payfollowup]
 Send: Day 35 (grace period ends) with no payment or reply. Call the same day.
 ------------------------------------------------------------
 Dear Business Partner,
@@ -252,7 +274,7 @@ Regards,
 Team Osho
 
 
-12. Overdue – total outstanding   [Quick Reply shortcut: /overdue]
+13. Overdue – total outstanding   [Quick Reply shortcut: /overdue]
 Send: After 35 days. Attach the ledger statement.
 ------------------------------------------------------------
 Dear Business Partner,
@@ -272,7 +294,7 @@ Regards,
 Team Osho
 
 
-13. Order on hold – dues pending   [Quick Reply shortcut: /hold]
+14. Order on hold – dues pending   [Quick Reply shortcut: /hold]
 Send: A new order is ready but the account is overdue.
 ------------------------------------------------------------
 Dear Business Partner,
@@ -293,7 +315,7 @@ Team Osho
 AFTER-SALES & RELATIONSHIP
 ============================================================
 
-14. Return – lot variation / wrong article   [Quick Reply shortcut: /return]
+15. Return – lot variation / wrong article   [Quick Reply shortcut: /return]
 Send: When a party reports lot variation or a wrong article.
 ------------------------------------------------------------
 *Regarding Your Order {Order No.}*
@@ -313,7 +335,7 @@ Regards,
 Team Osho
 
 
-15. Inactive partner   [Quick Reply shortcut: /inactive]
+16. Inactive partner   [Quick Reply shortcut: /inactive]
 Send: No order for 60 days. Send once, then call after 7 days.
 ------------------------------------------------------------
 🌿 *New Collections at Osho Decor*
