@@ -15,208 +15,165 @@ OUT = os.path.join(HERE, "output")
 FONTS = "../../festival-posts/assets/fonts"
 LOGO = "../../festival-posts/assets/osho-decor-logo.png"
 
-OI = "Osho International | Osho Decor"
-SIGN_ACC = "\nRegards,\nTeam Osho"
-SIGN_SALES = SIGN_DISP = SIGN_PROD = SIGN_CARE = SIGN_ACC
-SIGN_TEAM = "\nWarm regards,\nTeam Osho"
-HELLO = "Dear Business Partner,\n\nGreetings from Osho International!\n\n"
-POLICY = ("As an MSME-registered firm, we follow a strict credit policy:\n"
-          "1. Maximum credit period is *30 days*, with up to 5 days of grace only at our discretion.\n"
-          "2. Further orders cannot be processed until all outstanding dues are cleared.\n"
-          "3. Our accounting software does not permit new invoices against overdue accounts.\n\n")
+SIGN = "\nRegards,\nTeam Osho"
+SIGN_WARM = "\nWarm regards,\nTeam Osho"
+DEAR = "Dear Business Partner,\n\n"
+HELLO = DEAR + "Greetings from Osho International!\n\n"
 
 # (group, title, shortcut, use when, message)
 T = [
     ("New parties & enquiries", "Welcome – new partner", "/welcome",
      "Same day the party is created in the CRM.",
-     "🌿 *Welcome to Osho International | Osho Decor*\n\n"
-     "Dear Business Partner,\n\n"
-     "Warm greetings from Osho International – Osho Decor!\n\n"
-     "We are delighted to welcome *M/s {Firm Name}* to our B2B partner network for architects, "
-     "interior designers, decorators, dealers and hospitality professionals.\n\n"
-     "🤝 *Our B2B partnership includes:*\n"
-     "• Premium & curated collections\n"
-     "• Dedicated business support\n"
-     "• Product catalogues & samples\n"
+     "🌿 *Welcome to Osho International | Osho Decor*\n\n" + HELLO +
+     "We are happy to welcome *M/s {Firm Name}* to our B2B partner network.\n\n"
+     "🤝 *What you get:*\n"
+     "• Premium, curated fabric collections\n"
      "• Competitive B2B pricing\n"
-     "• Project-based assistance\n"
-     "• Timely order & delivery support\n"
-     "• Continuous access to new collections\n\n"
-     "Your party code: *{Party Code}*\n\n"
-     "We look forward to building a long-term and successful business relationship with you.\n"
-     + SIGN_TEAM),
+     "• Catalogues and samples\n"
+     "• Dedicated support for orders and delivery\n\n"
+     "Your party code is *{Party Code}*. We look forward to working with you.\n" + SIGN_WARM),
 
     ("New parties & enquiries", "Enquiry / order query", "/enquiry",
      "Reply to every enquiry within 2 working hours.",
      HELLO +
-     "Thank you for your interest in *{Article} – {Shade}*. Please find the details below:\n\n"
-     "• Rate: *₹{Rate}/mtr* (GST extra)\n"
+     "Thank you for your enquiry. Here are the details for *{Article} – {Shade}*:\n\n"
+     "• Rate: *₹{Rate}/mtr* + GST\n"
      "• Width: {Width} inch\n"
-     "• Available stock: {Qty} mtr\n"
-     "• Dispatch: within {Days} working days\n\n"
-     "Kindly confirm the required quantity and shade, and we will book your order on priority.\n"
-     + SIGN_SALES),
+     "• Stock: {Qty} mtr\n"
+     "• Dispatch: within {Days} days\n\n"
+     "Please confirm the quantity, and we will book your order.\n" + SIGN),
 
     ("Orders & delivery", "Order received", "/ordercreated",
      "As soon as the order is entered in the system.",
-     "📝 *Order Received*\n\n" + HELLO +
-     "Thank you for your order. It has been booked in our system.\n\n"
-     "• Order no.: *{Order No.}*\n"
-     "• Article / shade: {Article} – {Shade}\n"
-     "• Quantity: {Qty} mtr\n\n"
-     "Our team will share the order confirmation and dispatch date shortly.\n" + SIGN_SALES),
+     "📝 *Order Received*\n\n" + DEAR +
+     "Thank you for your order. It has been booked.\n\n"
+     "• Order no.: *{Order No}*\n"
+     "• {Article} – {Shade}: {Qty} mtr\n\n"
+     "We will share the dispatch date shortly.\n" + SIGN),
 
     ("Orders & delivery", "Order confirmation", "/confirm",
      "When stock is ready and the dispatch date is fixed.",
-     "✅ *Order Confirmed*\n\n" + HELLO +
-     "Your order *{Order No.}* has been confirmed. Please find the details below:\n\n"
+     "✅ *Order Confirmed*\n\n" + DEAR +
+     "Your order *{Order No}* is confirmed.\n\n"
      "• {Article} – {Shade}: {Qty} mtr @ ₹{Rate}/mtr\n"
-     "• Lot no.: {Lot No.}\n"
-     "• Dispatch from: {Panipat / Surat} warehouse\n"
-     "• Expected dispatch: *{Dispatch Date}*\n\n"
-     "Kindly reply *OK* to proceed. For any change, please inform us before dispatch.\n"
-     + SIGN_SALES),
+     "• Lot no.: {Lot No}\n"
+     "• Dispatch: *{Dispatch Date}* from {Panipat / Surat}\n\n"
+     "Please reply *OK* to proceed.\n" + SIGN),
 
     ("Orders & delivery", "Order dispatched – delivery time", "/dispatch",
      "On the day of dispatch, with the invoice and LR copy.",
-     "🚚 *Order Dispatched*\n\n" + HELLO +
-     "We are pleased to inform you that your order *{Order No.}* has been dispatched today.\n\n"
+     "🚚 *Order Dispatched*\n\n" + DEAR +
+     "Your order *{Order No}* was dispatched today.\n\n"
      "• Transport: {Transporter}\n"
-     "• LR / docket no.: {LR No.}\n"
-     "• Rolls / bales: {Count}\n"
-     "• Expected delivery: *{Delivery Date}* ({Days} days)\n\n"
-     "The invoice is attached. Kindly check the material on receipt and inform us of any "
-     "concern within 48 hours.\n" + SIGN_DISP),
+     "• LR no.: {LR No}\n"
+     "• Expected delivery: *{Delivery Date}*\n\n"
+     "The invoice is attached. Please check the goods on arrival and let us know of any "
+     "issue within 48 hours.\n" + SIGN),
 
     ("Orders & delivery", "Delivery delay", "/delay",
      "As soon as a delay is known – before the party asks.",
-     "*Update on Your Order*\n\n" + HELLO +
-     "We regret to inform you that dispatch of your order *{Order No.}* is delayed due to {Reason}.\n\n"
-     "Revised dispatch date: *{New Date}*\n\n"
-     "We sincerely apologise for the inconvenience and are making every effort to dispatch it "
-     "at the earliest. We will keep you updated.\n" + SIGN_DISP),
+     DEAR +
+     "We are sorry to inform you that your order *{Order No}* is delayed due to {Reason}.\n\n"
+     "New dispatch date: *{New Date}*\n\n"
+     "We apologise for the inconvenience and will keep you updated.\n" + SIGN),
 
     ("Stock & production", "Not available at Panipat / Surat warehouse", "/warehouse",
      "When the fabric is not at the warehouse the order ships from.",
-     "*Stock Availability Update*\n\n" + HELLO +
-     "*{Article} – {Shade}* is currently not available at our {Panipat / Surat} warehouse. "
-     "We can offer the following options:\n\n"
-     "• Dispatch from our {Other} warehouse within *{Days} days*, or\n"
-     "• A similar shade from ready stock: {Alternative}\n\n"
-     "Kindly let us know your preference so we can proceed without delay.\n" + SIGN_SALES),
+     DEAR +
+     "*{Article} – {Shade}* is not available at our {Panipat / Surat} warehouse right now. "
+     "You can choose:\n\n"
+     "• Dispatch from our {Other} warehouse in *{Days} days*, or\n"
+     "• A similar shade in stock: {Alternative}\n\n"
+     "Please let us know which you prefer.\n" + SIGN),
 
     ("Stock & production", "Out of stock update", "/outofstock",
      "When an ordered or enquired fabric runs out.",
-     "*Out of Stock Update*\n\n" + HELLO +
-     "Please note that *{Article} – {Shade}* is currently out of stock.\n\n"
-     "• Fresh stock expected by: *{Date}*\n"
-     "• Similar options in ready stock: {Alternatives}\n\n"
-     "We would be happy to reserve your quantity from the fresh lot or send an alternative. "
-     "Kindly share your preference.\n" + SIGN_SALES),
+     DEAR +
+     "*{Article} – {Shade}* is currently out of stock. New stock is expected by *{Date}*.\n\n"
+     "Should we reserve your quantity from the new stock? We can also suggest a similar option.\n"
+     + SIGN),
 
     ("Stock & production", "Alternative article suggestion", "/alternative",
-     "When an article is out of stock – offer the nearest matching article in ready stock.",
-     "*Best Alternative for Your Order*\n\n" + HELLO +
-     "As *{Article} – {Shade}* is currently out of stock, our team has selected the nearest "
-     "matching article for you:\n\n"
-     "• Suggested article: *{Alternative Article} – {Shade}*\n"
-     "• Closest match in: {colour / texture / weight}\n"
-     "• Rate: *₹{Rate}/mtr* (GST extra)\n"
-     "• Available stock: {Qty} mtr – ready for dispatch\n\n"
-     "Photos and a sample swatch are attached for your approval. Kindly confirm, and we will "
-     "book your order right away.\n" + SIGN_SALES),
+     "When an article is out of stock – offer the closest match in ready stock.",
+     "*Best Alternative for You*\n\n" + DEAR +
+     "As *{Article} – {Shade}* is out of stock, we suggest the closest match:\n\n"
+     "• *{Alternative Article} – {Shade}*\n"
+     "• Similar in {colour / texture / weight}\n"
+     "• Rate: *₹{Rate}/mtr* + GST | Stock: {Qty} mtr\n\n"
+     "Photos are attached. Please confirm, and we will book it right away.\n" + SIGN),
 
     ("Stock & production", "Machine fault – weaving / dyeing", "/production",
      "When a weaving or dyeing machine problem delays an order.",
-     "*Production Update*\n\n" + HELLO +
-     "Due to a technical issue in our {weaving / dyeing} unit, production of *{Article}* has "
-     "been temporarily delayed.\n\n"
-     "Your order *{Order No.}* is now expected to be dispatched by *{New Date}*.\n\n"
-     "Our technical team is working on priority to restore normal production. We apologise "
-     "for the inconvenience and thank you for your patience.\n" + SIGN_PROD),
+     DEAR +
+     "Due to a technical issue in our {weaving / dyeing} unit, *{Article}* is delayed.\n\n"
+     "Your order *{Order No}* will now be dispatched by *{New Date}*.\n\n"
+     "We are sorry for the delay and thank you for your patience.\n" + SIGN),
 
     ("Payments", "Payment reminder", "/payreminder",
      "Day 25 of the credit period, and again on the due date (day 30).",
      HELLO +
-     "This is a gentle reminder regarding your outstanding payment.\n\n"
-     "• Firm: M/s {Firm Name}\n"
-     "• Invoice: {Invoice No.} dated {Invoice Date}\n"
+     "This is a gentle reminder about your pending payment:\n\n"
+     "• Invoice: {Invoice No} dated {Invoice Date}\n"
      "• Amount: *₹{Amount}*\n"
      "• Due date: *{Due Date}*\n\n"
-     + POLICY +
-     "We request you to kindly clear the payment within the stipulated period. "
+     "As an MSME-registered firm, our credit period is *30 days* (plus up to 5 days' grace, "
+     "at our discretion). New orders and invoices cannot be processed while dues are overdue.\n\n"
      "Bank / UPI: {Bank Details}\n\n"
-     "We highly value our business relationship and appreciate your cooperation.\n" + SIGN_ACC),
+     "Thank you for your cooperation.\n" + SIGN),
 
     ("Payments", "No response – payment follow-up", "/payfollowup",
      "Day 35 (grace period ends) with no payment or reply. Call the same day.",
-     HELLO +
-     "We have tried to reach you regarding your pending payment of *₹{Amount}* "
-     "(Invoice {Invoice No.}), which is now past the due date.\n\n"
-     "We understand you may be busy. Kindly share the expected payment date or a convenient "
-     "time to speak, so we can update our records.\n\n"
-     "Please note that as per our credit policy, further orders can be processed only after "
-     "the dues are cleared.\n" + SIGN_ACC),
+     DEAR +
+     "We have been unable to reach you about your pending payment of *₹{Amount}* "
+     "(invoice {Invoice No}), which is now overdue.\n\n"
+     "Please share the expected payment date or a good time to call. New orders can be "
+     "processed only after the dues are cleared.\n" + SIGN),
 
     ("Payments", "Overdue – total outstanding", "/overdue",
      "After 35 days. Attach the ledger statement.",
-     HELLO +
-     "As per our records, the account of *M/s {Firm Name}* has crossed the permitted credit "
-     "period of 30 days.\n\n"
-     "• Overdue amount: *₹{Overdue Amount}*\n"
+     DEAR +
+     "The account of *M/s {Firm Name}* has crossed the 30-day credit period.\n\n"
+     "• Overdue: *₹{Overdue Amount}*\n"
      "• Total outstanding: *₹{Total Outstanding}*\n\n"
-     "The account statement is attached for your reference. We request you to clear the "
-     "overdue amount by *{Date}*. If already paid, kindly share the payment details.\n\n"
-     "As per our policy, new invoices cannot be generated until the overdue amount is cleared.\n"
-     + SIGN_ACC),
+     "The statement is attached. Please clear the overdue amount by *{Date}*. If already "
+     "paid, kindly share the payment details.\n" + SIGN),
 
     ("Payments", "Order on hold – dues pending", "/hold",
      "A new order is ready but the account is overdue.",
-     HELLO +
-     "Your order *{Order No.}* is packed and ready for dispatch.\n\n"
-     "However, your account shows an overdue amount of *₹{Overdue Amount}*. As per our credit "
-     "policy, our accounting software does not permit invoicing on overdue accounts, so the "
-     "dispatch is on hold.\n\n"
-     "We will dispatch your order within 24 hours of receiving the payment. We value our "
-     "association and appreciate your cooperation.\n" + SIGN_ACC),
+     DEAR +
+     "Your order *{Order No}* is ready for dispatch.\n\n"
+     "As your account has an overdue amount of *₹{Overdue Amount}*, we are unable to "
+     "invoice it as per our credit policy.\n\n"
+     "We will dispatch within 24 hours of receiving the payment. Thank you for your "
+     "understanding.\n" + SIGN),
 
     ("After-sales & relationship", "Return – lot variation / wrong article", "/return",
      "When a party reports lot variation or a wrong article.",
-     "*Regarding Your Order {Order No.}*\n\n" + HELLO +
-     "We are sorry for the inconvenience caused by the {lot variation / wrong article} in your "
-     "order. To resolve it quickly, kindly:\n\n"
-     "• Share photos of the fabric with the roll tag and lot number\n"
-     "• Keep the material uncut and unused\n\n"
-     "Once verified, we will arrange a {replacement / pickup / credit note} within "
-     "*{Days} working days*. Thank you for bringing this to our notice.\n" + SIGN_CARE),
+     DEAR +
+     "We are sorry for the {lot variation / wrong article} in your order *{Order No}*.\n\n"
+     "Please send photos of the fabric with the roll tag, and keep the material uncut.\n\n"
+     "Once checked, we will arrange a {replacement / pickup / credit note} within "
+     "*{Days} working days*.\n" + SIGN),
 
     ("After-sales & relationship", "Inactive partner – new collections", "/inactive",
-     "No order for 60 days. Send once, then call after 7 days.",
-     "🌿 *New Collections at Osho Decor*\n\n"
-     "Dear Business Partner,\n\n"
-     "Warm greetings from Osho International – Osho Decor!\n\n"
-     "It has been a while since we last served you, and we would be happy to work with you again.\n\n"
-     "We have recently added new collections: *{New Collections}*.\n\n"
-     "Shall we send you our latest catalogue, price list and sample books? Our team will be "
-     "glad to assist you.\n" + SIGN_TEAM),
+     "No order for 60 days and new collections to share. Call after 7 days.",
+     "🌿 *New Collections at Osho Decor*\n\n" + HELLO +
+     "It has been a while since your last order. We have added new collections: "
+     "*{New Collections}*.\n\n"
+     "Shall we send you our latest catalogue and price list?\n" + SIGN_WARM),
 
     ("After-sales & relationship", "Inactive partner – reconnect (no new collection)", "/reconnect",
      "No order for 60 days and no new collection to share. Call after 7 days.",
-     "🤝 *We Would Love to Work With You Again*\n\n"
-     "Dear Business Partner,\n\n"
-     "Warm greetings from Osho International – Osho Decor!\n\n"
-     "It has been a while since your last order, and we would be happy to serve you again. "
-     "Our full range is available in ready stock, and our team can help you with:\n\n"
-     "• Shade cards and catalogues\n"
-     "• Our current B2B price list\n"
-     "• Samples for your upcoming projects\n\n"
-     "If there is anything we can do better for you, we would truly value your feedback. "
-     "Kindly share your requirement, and we will be glad to assist.\n" + SIGN_TEAM),
+     "🤝 *We Would Love to Serve You Again*\n\n" + HELLO +
+     "It has been a while since your last order. Our full range is in ready stock, and we "
+     "can send you shade cards, our price list or samples anytime.\n\n"
+     "If there is anything we can improve, please let us know. We value your feedback.\n"
+     + SIGN_WARM),
 ]
 
 RULES = [
     ("Reply fast", "Every message answered within 2 working hours (10 AM – 8 PM, Mon – Sat)."),
-    ("Same opening", "“Dear Business Partner,” + “Greetings from Osho International!” – sign off as “Team Osho”."),
+    ("Same style", "Start with “Dear Business Partner,” and sign off as “Team Osho”."),
     ("Short & clear", "One message, one topic. Amounts, dates and order numbers in *bold*."),
     ("Show proof", "Attach the invoice, ledger statement, LR copy or photos with the message."),
     ("Bad news early", "Inform delays, stock-outs and holds before the party has to ask."),
@@ -234,7 +191,7 @@ LADDER = [
     ("45+ days", "Proprietor calls the party", "call"),
 ]
 
-PLACEHOLDERS = ["{Firm Name}", "{Party Code}", "{Order No.}", "{Invoice No.}", "{Amount}", "{Due Date}", "{Article}", "{Shade}", "{Qty}", "{Rate}", "{Lot No.}", "{LR No.}", "{Bank Details}"]
+PLACEHOLDERS = ["{Firm Name}", "{Party Code}", "{Order No}", "{Invoice No}", "{Amount}", "{Due Date}", "{Article}", "{Shade}", "{Qty}", "{Rate}", "{Lot No}", "{LR No}", "{Bank Details}"]
 
 
 def wa_html(text):

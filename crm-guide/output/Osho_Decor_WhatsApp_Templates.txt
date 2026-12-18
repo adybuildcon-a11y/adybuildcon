@@ -12,22 +12,17 @@ Send: Same day the party is created in the CRM.
 
 Dear Business Partner,
 
-Warm greetings from Osho International – Osho Decor!
+Greetings from Osho International!
 
-We are delighted to welcome *M/s {Firm Name}* to our B2B partner network for architects, interior designers, decorators, dealers and hospitality professionals.
+We are happy to welcome *M/s {Firm Name}* to our B2B partner network.
 
-🤝 *Our B2B partnership includes:*
-• Premium & curated collections
-• Dedicated business support
-• Product catalogues & samples
+🤝 *What you get:*
+• Premium, curated fabric collections
 • Competitive B2B pricing
-• Project-based assistance
-• Timely order & delivery support
-• Continuous access to new collections
+• Catalogues and samples
+• Dedicated support for orders and delivery
 
-Your party code: *{Party Code}*
-
-We look forward to building a long-term and successful business relationship with you.
+Your party code is *{Party Code}*. We look forward to working with you.
 
 Warm regards,
 Team Osho
@@ -40,14 +35,14 @@ Dear Business Partner,
 
 Greetings from Osho International!
 
-Thank you for your interest in *{Article} – {Shade}*. Please find the details below:
+Thank you for your enquiry. Here are the details for *{Article} – {Shade}*:
 
-• Rate: *₹{Rate}/mtr* (GST extra)
+• Rate: *₹{Rate}/mtr* + GST
 • Width: {Width} inch
-• Available stock: {Qty} mtr
-• Dispatch: within {Days} working days
+• Stock: {Qty} mtr
+• Dispatch: within {Days} days
 
-Kindly confirm the required quantity and shade, and we will book your order on priority.
+Please confirm the quantity, and we will book your order.
 
 Regards,
 Team Osho
@@ -64,15 +59,12 @@ Send: As soon as the order is entered in the system.
 
 Dear Business Partner,
 
-Greetings from Osho International!
+Thank you for your order. It has been booked.
 
-Thank you for your order. It has been booked in our system.
+• Order no.: *{Order No}*
+• {Article} – {Shade}: {Qty} mtr
 
-• Order no.: *{Order No.}*
-• Article / shade: {Article} – {Shade}
-• Quantity: {Qty} mtr
-
-Our team will share the order confirmation and dispatch date shortly.
+We will share the dispatch date shortly.
 
 Regards,
 Team Osho
@@ -85,16 +77,13 @@ Send: When stock is ready and the dispatch date is fixed.
 
 Dear Business Partner,
 
-Greetings from Osho International!
-
-Your order *{Order No.}* has been confirmed. Please find the details below:
+Your order *{Order No}* is confirmed.
 
 • {Article} – {Shade}: {Qty} mtr @ ₹{Rate}/mtr
-• Lot no.: {Lot No.}
-• Dispatch from: {Panipat / Surat} warehouse
-• Expected dispatch: *{Dispatch Date}*
+• Lot no.: {Lot No}
+• Dispatch: *{Dispatch Date}* from {Panipat / Surat}
 
-Kindly reply *OK* to proceed. For any change, please inform us before dispatch.
+Please reply *OK* to proceed.
 
 Regards,
 Team Osho
@@ -107,16 +96,13 @@ Send: On the day of dispatch, with the invoice and LR copy.
 
 Dear Business Partner,
 
-Greetings from Osho International!
-
-We are pleased to inform you that your order *{Order No.}* has been dispatched today.
+Your order *{Order No}* was dispatched today.
 
 • Transport: {Transporter}
-• LR / docket no.: {LR No.}
-• Rolls / bales: {Count}
-• Expected delivery: *{Delivery Date}* ({Days} days)
+• LR no.: {LR No}
+• Expected delivery: *{Delivery Date}*
 
-The invoice is attached. Kindly check the material on receipt and inform us of any concern within 48 hours.
+The invoice is attached. Please check the goods on arrival and let us know of any issue within 48 hours.
 
 Regards,
 Team Osho
@@ -125,17 +111,13 @@ Team Osho
 6. Delivery delay   [Quick Reply shortcut: /delay]
 Send: As soon as a delay is known – before the party asks.
 ------------------------------------------------------------
-*Update on Your Order*
-
 Dear Business Partner,
 
-Greetings from Osho International!
+We are sorry to inform you that your order *{Order No}* is delayed due to {Reason}.
 
-We regret to inform you that dispatch of your order *{Order No.}* is delayed due to {Reason}.
+New dispatch date: *{New Date}*
 
-Revised dispatch date: *{New Date}*
-
-We sincerely apologise for the inconvenience and are making every effort to dispatch it at the earliest. We will keep you updated.
+We apologise for the inconvenience and will keep you updated.
 
 Regards,
 Team Osho
@@ -148,18 +130,14 @@ STOCK & PRODUCTION
 7. Not available at Panipat / Surat warehouse   [Quick Reply shortcut: /warehouse]
 Send: When the fabric is not at the warehouse the order ships from.
 ------------------------------------------------------------
-*Stock Availability Update*
-
 Dear Business Partner,
 
-Greetings from Osho International!
+*{Article} – {Shade}* is not available at our {Panipat / Surat} warehouse right now. You can choose:
 
-*{Article} – {Shade}* is currently not available at our {Panipat / Surat} warehouse. We can offer the following options:
+• Dispatch from our {Other} warehouse in *{Days} days*, or
+• A similar shade in stock: {Alternative}
 
-• Dispatch from our {Other} warehouse within *{Days} days*, or
-• A similar shade from ready stock: {Alternative}
-
-Kindly let us know your preference so we can proceed without delay.
+Please let us know which you prefer.
 
 Regards,
 Team Osho
@@ -168,40 +146,30 @@ Team Osho
 8. Out of stock update   [Quick Reply shortcut: /outofstock]
 Send: When an ordered or enquired fabric runs out.
 ------------------------------------------------------------
-*Out of Stock Update*
-
 Dear Business Partner,
 
-Greetings from Osho International!
+*{Article} – {Shade}* is currently out of stock. New stock is expected by *{Date}*.
 
-Please note that *{Article} – {Shade}* is currently out of stock.
-
-• Fresh stock expected by: *{Date}*
-• Similar options in ready stock: {Alternatives}
-
-We would be happy to reserve your quantity from the fresh lot or send an alternative. Kindly share your preference.
+Should we reserve your quantity from the new stock? We can also suggest a similar option.
 
 Regards,
 Team Osho
 
 
 9. Alternative article suggestion   [Quick Reply shortcut: /alternative]
-Send: When an article is out of stock – offer the nearest matching article in ready stock.
+Send: When an article is out of stock – offer the closest match in ready stock.
 ------------------------------------------------------------
-*Best Alternative for Your Order*
+*Best Alternative for You*
 
 Dear Business Partner,
 
-Greetings from Osho International!
+As *{Article} – {Shade}* is out of stock, we suggest the closest match:
 
-As *{Article} – {Shade}* is currently out of stock, our team has selected the nearest matching article for you:
+• *{Alternative Article} – {Shade}*
+• Similar in {colour / texture / weight}
+• Rate: *₹{Rate}/mtr* + GST | Stock: {Qty} mtr
 
-• Suggested article: *{Alternative Article} – {Shade}*
-• Closest match in: {colour / texture / weight}
-• Rate: *₹{Rate}/mtr* (GST extra)
-• Available stock: {Qty} mtr – ready for dispatch
-
-Photos and a sample swatch are attached for your approval. Kindly confirm, and we will book your order right away.
+Photos are attached. Please confirm, and we will book it right away.
 
 Regards,
 Team Osho
@@ -210,17 +178,13 @@ Team Osho
 10. Machine fault – weaving / dyeing   [Quick Reply shortcut: /production]
 Send: When a weaving or dyeing machine problem delays an order.
 ------------------------------------------------------------
-*Production Update*
-
 Dear Business Partner,
 
-Greetings from Osho International!
+Due to a technical issue in our {weaving / dyeing} unit, *{Article}* is delayed.
 
-Due to a technical issue in our {weaving / dyeing} unit, production of *{Article}* has been temporarily delayed.
+Your order *{Order No}* will now be dispatched by *{New Date}*.
 
-Your order *{Order No.}* is now expected to be dispatched by *{New Date}*.
-
-Our technical team is working on priority to restore normal production. We apologise for the inconvenience and thank you for your patience.
+We are sorry for the delay and thank you for your patience.
 
 Regards,
 Team Osho
@@ -237,21 +201,17 @@ Dear Business Partner,
 
 Greetings from Osho International!
 
-This is a gentle reminder regarding your outstanding payment.
+This is a gentle reminder about your pending payment:
 
-• Firm: M/s {Firm Name}
-• Invoice: {Invoice No.} dated {Invoice Date}
+• Invoice: {Invoice No} dated {Invoice Date}
 • Amount: *₹{Amount}*
 • Due date: *{Due Date}*
 
-As an MSME-registered firm, we follow a strict credit policy:
-1. Maximum credit period is *30 days*, with up to 5 days of grace only at our discretion.
-2. Further orders cannot be processed until all outstanding dues are cleared.
-3. Our accounting software does not permit new invoices against overdue accounts.
+As an MSME-registered firm, our credit period is *30 days* (plus up to 5 days' grace, at our discretion). New orders and invoices cannot be processed while dues are overdue.
 
-We request you to kindly clear the payment within the stipulated period. Bank / UPI: {Bank Details}
+Bank / UPI: {Bank Details}
 
-We highly value our business relationship and appreciate your cooperation.
+Thank you for your cooperation.
 
 Regards,
 Team Osho
@@ -262,13 +222,9 @@ Send: Day 35 (grace period ends) with no payment or reply. Call the same day.
 ------------------------------------------------------------
 Dear Business Partner,
 
-Greetings from Osho International!
+We have been unable to reach you about your pending payment of *₹{Amount}* (invoice {Invoice No}), which is now overdue.
 
-We have tried to reach you regarding your pending payment of *₹{Amount}* (Invoice {Invoice No.}), which is now past the due date.
-
-We understand you may be busy. Kindly share the expected payment date or a convenient time to speak, so we can update our records.
-
-Please note that as per our credit policy, further orders can be processed only after the dues are cleared.
+Please share the expected payment date or a good time to call. New orders can be processed only after the dues are cleared.
 
 Regards,
 Team Osho
@@ -279,16 +235,12 @@ Send: After 35 days. Attach the ledger statement.
 ------------------------------------------------------------
 Dear Business Partner,
 
-Greetings from Osho International!
+The account of *M/s {Firm Name}* has crossed the 30-day credit period.
 
-As per our records, the account of *M/s {Firm Name}* has crossed the permitted credit period of 30 days.
-
-• Overdue amount: *₹{Overdue Amount}*
+• Overdue: *₹{Overdue Amount}*
 • Total outstanding: *₹{Total Outstanding}*
 
-The account statement is attached for your reference. We request you to clear the overdue amount by *{Date}*. If already paid, kindly share the payment details.
-
-As per our policy, new invoices cannot be generated until the overdue amount is cleared.
+The statement is attached. Please clear the overdue amount by *{Date}*. If already paid, kindly share the payment details.
 
 Regards,
 Team Osho
@@ -299,13 +251,11 @@ Send: A new order is ready but the account is overdue.
 ------------------------------------------------------------
 Dear Business Partner,
 
-Greetings from Osho International!
+Your order *{Order No}* is ready for dispatch.
 
-Your order *{Order No.}* is packed and ready for dispatch.
+As your account has an overdue amount of *₹{Overdue Amount}*, we are unable to invoice it as per our credit policy.
 
-However, your account shows an overdue amount of *₹{Overdue Amount}*. As per our credit policy, our accounting software does not permit invoicing on overdue accounts, so the dispatch is on hold.
-
-We will dispatch your order within 24 hours of receiving the payment. We value our association and appreciate your cooperation.
+We will dispatch within 24 hours of receiving the payment. Thank you for your understanding.
 
 Regards,
 Team Osho
@@ -318,37 +268,30 @@ AFTER-SALES & RELATIONSHIP
 15. Return – lot variation / wrong article   [Quick Reply shortcut: /return]
 Send: When a party reports lot variation or a wrong article.
 ------------------------------------------------------------
-*Regarding Your Order {Order No.}*
-
 Dear Business Partner,
 
-Greetings from Osho International!
+We are sorry for the {lot variation / wrong article} in your order *{Order No}*.
 
-We are sorry for the inconvenience caused by the {lot variation / wrong article} in your order. To resolve it quickly, kindly:
+Please send photos of the fabric with the roll tag, and keep the material uncut.
 
-• Share photos of the fabric with the roll tag and lot number
-• Keep the material uncut and unused
-
-Once verified, we will arrange a {replacement / pickup / credit note} within *{Days} working days*. Thank you for bringing this to our notice.
+Once checked, we will arrange a {replacement / pickup / credit note} within *{Days} working days*.
 
 Regards,
 Team Osho
 
 
 16. Inactive partner – new collections   [Quick Reply shortcut: /inactive]
-Send: No order for 60 days. Send once, then call after 7 days.
+Send: No order for 60 days and new collections to share. Call after 7 days.
 ------------------------------------------------------------
 🌿 *New Collections at Osho Decor*
 
 Dear Business Partner,
 
-Warm greetings from Osho International – Osho Decor!
+Greetings from Osho International!
 
-It has been a while since we last served you, and we would be happy to work with you again.
+It has been a while since your last order. We have added new collections: *{New Collections}*.
 
-We have recently added new collections: *{New Collections}*.
-
-Shall we send you our latest catalogue, price list and sample books? Our team will be glad to assist you.
+Shall we send you our latest catalogue and price list?
 
 Warm regards,
 Team Osho
@@ -357,19 +300,15 @@ Team Osho
 17. Inactive partner – reconnect (no new collection)   [Quick Reply shortcut: /reconnect]
 Send: No order for 60 days and no new collection to share. Call after 7 days.
 ------------------------------------------------------------
-🤝 *We Would Love to Work With You Again*
+🤝 *We Would Love to Serve You Again*
 
 Dear Business Partner,
 
-Warm greetings from Osho International – Osho Decor!
+Greetings from Osho International!
 
-It has been a while since your last order, and we would be happy to serve you again. Our full range is available in ready stock, and our team can help you with:
+It has been a while since your last order. Our full range is in ready stock, and we can send you shade cards, our price list or samples anytime.
 
-• Shade cards and catalogues
-• Our current B2B price list
-• Samples for your upcoming projects
-
-If there is anything we can do better for you, we would truly value your feedback. Kindly share your requirement, and we will be glad to assist.
+If there is anything we can improve, please let us know. We value your feedback.
 
 Warm regards,
 Team Osho
