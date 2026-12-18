@@ -25,13 +25,13 @@ T = [
     ("New parties & enquiries", "Welcome – new partner", "/welcome",
      "Same day the party is created in the CRM.",
      "🌿 *Welcome to Osho International | Osho Decor*\n\n" + HELLO +
-     "We are happy to welcome *M/s {Firm Name}* to our B2B partner network.\n\n"
+     "We are happy to welcome *M/s {Firm Name}* to our partner network.\n\n"
      "🤝 *What you get:*\n"
      "• Premium, curated fabric collections\n"
-     "• Competitive B2B pricing\n"
+     "• Competitive pricing\n"
      "• Catalogues and samples\n"
      "• Dedicated support for orders and delivery\n\n"
-     "Your party code is *{Party Code}*. We look forward to working with you.\n" + SIGN_WARM),
+     "We look forward to working with you.\n" + SIGN_WARM),
 
     ("New parties & enquiries", "Enquiry / order query", "/enquiry",
      "Reply to every enquiry within 2 working hours.",
@@ -191,7 +191,7 @@ LADDER = [
     ("45+ days", "Proprietor calls the party", "call"),
 ]
 
-PLACEHOLDERS = ["{Firm Name}", "{Party Code}", "{Order No}", "{Invoice No}", "{Amount}", "{Due Date}", "{Article}", "{Shade}", "{Qty}", "{Rate}", "{Lot No}", "{LR No}", "{Bank Details}"]
+PLACEHOLDERS = ["{Firm Name}", "{Order No}", "{Invoice No}", "{Amount}", "{Due Date}", "{Article}", "{Shade}", "{Qty}", "{Rate}", "{Lot No}", "{LR No}", "{Bank Details}"]
 
 
 def wa_html(text):
