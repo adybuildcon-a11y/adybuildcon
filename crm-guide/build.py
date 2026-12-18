@@ -16,12 +16,9 @@ FONTS = "../../festival-posts/assets/fonts"
 LOGO = "../../festival-posts/assets/osho-decor-logo.png"
 
 OI = "Osho International | Osho Decor"
-SIGN_ACC = "\nRegards,\nAccounts Department\nOsho International"
-SIGN_SALES = "\nWarm regards,\nSales Team\n" + OI
-SIGN_DISP = "\nRegards,\nDispatch Team\n" + OI
-SIGN_PROD = "\nRegards,\nProduction Team\nOsho International"
-SIGN_CARE = "\nRegards,\nCustomer Care\n" + OI
-SIGN_TEAM = "\nWarm regards,\nTeam " + OI + "\nPremium Fabrics • Curtains • Upholstery • Interior Décor"
+SIGN_ACC = "\nRegards,\nTeam Osho"
+SIGN_SALES = SIGN_DISP = SIGN_PROD = SIGN_CARE = SIGN_ACC
+SIGN_TEAM = "\nWarm regards,\nTeam Osho"
 HELLO = "Dear Business Partner,\n\nGreetings from Osho International!\n\n"
 POLICY = ("As an MSME-registered firm, we follow a strict credit policy:\n"
           "1. Maximum credit period is *30 days*, with up to 5 days of grace only at our discretion.\n"
@@ -194,7 +191,7 @@ T = [
 
 RULES = [
     ("Reply fast", "Every message answered within 2 working hours (10 AM – 8 PM, Mon – Sat)."),
-    ("Same opening", "“Dear Business Partner,” + “Greetings from Osho International!” – sign off with the department."),
+    ("Same opening", "“Dear Business Partner,” + “Greetings from Osho International!” – sign off as “Team Osho”."),
     ("Short & clear", "One message, one topic. Amounts, dates and order numbers in *bold*."),
     ("Show proof", "Attach the invoice, ledger statement, LR copy or photos with the message."),
     ("Bad news early", "Inform delays, stock-outs and holds before the party has to ask."),

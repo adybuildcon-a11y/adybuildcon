@@ -30,8 +30,7 @@ Your party code: *{Party Code}*
 We look forward to building a long-term and successful business relationship with you.
 
 Warm regards,
-Team Osho International | Osho Decor
-Premium Fabrics • Curtains • Upholstery • Interior Décor
+Team Osho
 
 
 2. Enquiry / order query   [Quick Reply shortcut: /enquiry]
@@ -50,9 +49,8 @@ Thank you for your interest in *{Article} – {Shade}*. Please find the details 
 
 Kindly confirm the required quantity and shade, and we will book your order on priority.
 
-Warm regards,
-Sales Team
-Osho International | Osho Decor
+Regards,
+Team Osho
 
 
 ============================================================
@@ -76,9 +74,8 @@ Thank you for your order. It has been booked in our system.
 
 Our team will share the order confirmation and dispatch date shortly.
 
-Warm regards,
-Sales Team
-Osho International | Osho Decor
+Regards,
+Team Osho
 
 
 4. Order confirmation   [Quick Reply shortcut: /confirm]
@@ -99,9 +96,8 @@ Your order *{Order No.}* has been confirmed. Please find the details below:
 
 Kindly reply *OK* to proceed. For any change, please inform us before dispatch.
 
-Warm regards,
-Sales Team
-Osho International | Osho Decor
+Regards,
+Team Osho
 
 
 5. Order dispatched – delivery time   [Quick Reply shortcut: /dispatch]
@@ -123,8 +119,7 @@ We are pleased to inform you that your order *{Order No.}* has been dispatched t
 The invoice is attached. Kindly check the material on receipt and inform us of any concern within 48 hours.
 
 Regards,
-Dispatch Team
-Osho International | Osho Decor
+Team Osho
 
 
 6. Delivery delay   [Quick Reply shortcut: /delay]
@@ -143,8 +138,7 @@ Revised dispatch date: *{New Date}*
 We sincerely apologise for the inconvenience and are making every effort to dispatch it at the earliest. We will keep you updated.
 
 Regards,
-Dispatch Team
-Osho International | Osho Decor
+Team Osho
 
 
 ============================================================
@@ -167,9 +161,8 @@ Greetings from Osho International!
 
 Kindly let us know your preference so we can proceed without delay.
 
-Warm regards,
-Sales Team
-Osho International | Osho Decor
+Regards,
+Team Osho
 
 
 8. Out of stock update   [Quick Reply shortcut: /outofstock]
@@ -188,9 +181,8 @@ Please note that *{Article} – {Shade}* is currently out of stock.
 
 We would be happy to reserve your quantity from the fresh lot or send an alternative. Kindly share your preference.
 
-Warm regards,
-Sales Team
-Osho International | Osho Decor
+Regards,
+Team Osho
 
 
 9. Machine fault – weaving / dyeing   [Quick Reply shortcut: /production]
@@ -209,8 +201,7 @@ Your order *{Order No.}* is now expected to be dispatched by *{New Date}*.
 Our technical team is working on priority to restore normal production. We apologise for the inconvenience and thank you for your patience.
 
 Regards,
-Production Team
-Osho International
+Team Osho
 
 
 ============================================================
@@ -241,8 +232,7 @@ We request you to kindly clear the payment within the stipulated period. Bank / 
 We highly value our business relationship and appreciate your cooperation.
 
 Regards,
-Accounts Department
-Osho International
+Team Osho
 
 
 11. No response – payment follow-up   [Quick Reply shortcut: /payfollowup]
@@ -259,8 +249,7 @@ We understand you may be busy. Kindly share the expected payment date or a conve
 Please note that as per our credit policy, further orders can be processed only after the dues are cleared.
 
 Regards,
-Accounts Department
-Osho International
+Team Osho
 
 
 12. Overdue – total outstanding   [Quick Reply shortcut: /overdue]
@@ -280,8 +269,7 @@ The account statement is attached for your reference. We request you to clear th
 As per our policy, new invoices cannot be generated until the overdue amount is cleared.
 
 Regards,
-Accounts Department
-Osho International
+Team Osho
 
 
 13. Order on hold – dues pending   [Quick Reply shortcut: /hold]
@@ -298,8 +286,7 @@ However, your account shows an overdue amount of *₹{Overdue Amount}*. As per o
 We will dispatch your order within 24 hours of receiving the payment. We value our association and appreciate your cooperation.
 
 Regards,
-Accounts Department
-Osho International
+Team Osho
 
 
 ============================================================
@@ -323,8 +310,7 @@ We are sorry for the inconvenience caused by the {lot variation / wrong article}
 Once verified, we will arrange a {replacement / pickup / credit note} within *{Days} working days*. Thank you for bringing this to our notice.
 
 Regards,
-Customer Care
-Osho International | Osho Decor
+Team Osho
 
 
 15. Inactive partner   [Quick Reply shortcut: /inactive]
@@ -343,6 +329,5 @@ We have recently added new collections: *{New Collections}*.
 Shall we send you our latest catalogue, price list and sample books? Our team will be glad to assist you.
 
 Warm regards,
-Team Osho International | Osho Decor
-Premium Fabrics • Curtains • Upholstery • Interior Décor
+Team Osho
 
