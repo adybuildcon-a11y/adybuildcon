@@ -8,6 +8,7 @@ Writes to output/:
   Osho_International_Logo.svg / .png              grey mark, charcoal letters (light backgrounds)
   Osho_International_Logo_White.svg / .png        grey mark, white letters (dark backgrounds)
   Osho_International_Icon.svg / .png              the grey O mark alone (profile pictures)
+  ..._Navy / _Navy_White / Icon_Navy              the same in navy blue
 
 Run:  python3 build.py && node render.js
 """
@@ -20,6 +21,7 @@ OUT = os.path.join(HERE, "output")
 GREY = "#8A8C8F"          # the O mark
 INK = "#262626"           # letters on light backgrounds
 WHITE = "#FFFFFF"
+NAVY = "#1C2B5A"          # navy version: mark and letters
 
 S = 0.13                  # stroke, as a share of cap height
 E = S / 2                 # centre-line inset
@@ -120,7 +122,7 @@ def mark(x, y, size, color=GREY):
             "</g>")
 
 
-def logo(text_color):
+def logo(text_color, mark_color=GREY):
     icon = 100
     cap = 46                                   # OSHO cap height
     sub = 13.5                                 # INTERNATIONAL cap height
@@ -141,20 +143,23 @@ def logo(text_color):
     H = icon + 2 * pad
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-pad} 0 {W + pad:.2f} {H}" '
            f'width="{(W + pad) * 10:.0f}" height="{H * 10:.0f}">'
-           f'<title>Osho International</title>{mark(0, pad, icon)}{osho}{intl}</svg>')
+           f'<title>Osho International</title>{mark(0, pad, icon, mark_color)}{osho}{intl}</svg>')
     return svg
 
 
-def icon_only():
+def icon_only(color=GREY):
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1000" height="1000">'
-            f'<title>Osho International</title>{mark(0, 0, 100)}</svg>')
+            f'<title>Osho International</title>{mark(0, 0, 100, color)}</svg>')
 
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     files = {"Osho_International_Logo.svg": logo(INK),
              "Osho_International_Logo_White.svg": logo(WHITE),
-             "Osho_International_Icon.svg": icon_only()}
+             "Osho_International_Icon.svg": icon_only(),
+             "Osho_International_Logo_Navy.svg": logo(NAVY, NAVY),
+             "Osho_International_Logo_Navy_White.svg": logo(WHITE, NAVY),
+             "Osho_International_Icon_Navy.svg": icon_only(NAVY)}
     for name, svg in files.items():
         with open(os.path.join(OUT, name), "w") as f:
             f.write(svg)
