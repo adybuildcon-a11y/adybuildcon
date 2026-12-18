@@ -190,7 +190,7 @@ T = [
      "Once verified, we will arrange a {replacement / pickup / credit note} within "
      "*{Days} working days*. Thank you for bringing this to our notice.\n" + SIGN_CARE),
 
-    ("After-sales & relationship", "Inactive partner", "/inactive",
+    ("After-sales & relationship", "Inactive partner – new collections", "/inactive",
      "No order for 60 days. Send once, then call after 7 days.",
      "🌿 *New Collections at Osho Decor*\n\n"
      "Dear Business Partner,\n\n"
@@ -199,6 +199,19 @@ T = [
      "We have recently added new collections: *{New Collections}*.\n\n"
      "Shall we send you our latest catalogue, price list and sample books? Our team will be "
      "glad to assist you.\n" + SIGN_TEAM),
+
+    ("After-sales & relationship", "Inactive partner – reconnect (no new collection)", "/reconnect",
+     "No order for 60 days and no new collection to share. Call after 7 days.",
+     "🤝 *We Would Love to Work With You Again*\n\n"
+     "Dear Business Partner,\n\n"
+     "Warm greetings from Osho International – Osho Decor!\n\n"
+     "It has been a while since your last order, and we would be happy to serve you again. "
+     "Our full range is available in ready stock, and our team can help you with:\n\n"
+     "• Shade cards and catalogues\n"
+     "• Our current B2B price list\n"
+     "• Samples for your upcoming projects\n\n"
+     "If there is anything we can do better for you, we would truly value your feedback. "
+     "Kindly share your requirement, and we will be glad to assist.\n" + SIGN_TEAM),
 ]
 
 RULES = [
