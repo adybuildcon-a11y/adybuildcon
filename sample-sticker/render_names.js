@@ -23,7 +23,7 @@ function rect(n) {
   const foot = n.foot ? `<div class="foot">${n.foot}</div>` : '';
   return `<div class="rect${n.foot ? '' : ' nofoot'}" id="rect-${n.key}" style="--c:${n.color}">${head}
   <div class="band">SAMPLE BOOK</div><div class="nfs">NOT FOR SALE</div>
-  <div class="note">For display &amp; reference only · Property of ${esc(n.prop)}</div>${foot}</div>`;
+  <div class="note">For reference only · Property of ${esc(n.prop)}</div>${foot}</div>`;
 }
 
 function round(n) {
@@ -38,7 +38,7 @@ function round(n) {
     <textPath href="#ring-${n.key}" textLength="1468" lengthAdjust="spacing">SAMPLE BOOK  •  NOT FOR SALE  •  SAMPLE BOOK  •  NOT FOR SALE  •</textPath></text>
   ${head}
   <text x="275" y="318" text-anchor="middle" font-family="PP" font-weight="600" font-size="44" fill="#1A1A1A" letter-spacing="3">NOT FOR SALE</text>
-  <text x="275" y="362" text-anchor="middle" font-family="PP" font-weight="400" font-size="21" fill="#6E6E6E" letter-spacing="1">For display &amp; reference only</text>
+  <text x="275" y="362" text-anchor="middle" font-family="PP" font-weight="400" font-size="21" fill="#6E6E6E" letter-spacing="1">For reference only</text>
 </svg>`;
 }
 
