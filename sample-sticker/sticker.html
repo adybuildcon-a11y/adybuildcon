@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Osho Decor – Sample Book sticker</title>
+<style>
+@font-face{font-family:PP;src:url(../festival-posts/assets/fonts/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:PP;src:url(../festival-posts/assets/fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:PP;src:url(../festival-posts/assets/fonts/Poppins-SemiBold.ttf);font-weight:600}
+:root{--pink:#E20886;--ink:#1A1A1A;--grey:#6E6E6E}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:transparent;font-family:PP,sans-serif;padding:4mm;display:flex;gap:6mm;align-items:flex-start}
+/* rectangle 85 x 50 mm */
+.rect{width:85mm;height:50mm;border-radius:3mm;background:#fff;border:.45mm solid var(--pink);
+  overflow:hidden;display:flex;flex-direction:column;align-items:center;position:relative}
+.rect .logo{height:8.6mm;margin-top:3.6mm}
+.rect .band{width:100%;margin-top:2.6mm;background:var(--pink);color:#fff;text-align:center;
+  font-weight:600;font-size:15.5pt;letter-spacing:1.6mm;line-height:10.5mm;padding-left:1.6mm}
+.rect .nfs{margin-top:2mm;font-weight:600;font-size:15pt;letter-spacing:1.3mm;color:var(--ink);padding-left:1.3mm;line-height:1.1}
+.rect .note{margin-top:1.1mm;font-size:6.4pt;color:var(--grey);letter-spacing:.15mm}
+.rect .foot{position:absolute;bottom:2.2mm;font-size:6.4pt;color:var(--ink);font-weight:500;letter-spacing:.1mm}
+.rect .foot b{color:var(--pink);font-weight:600;margin:0 1.2mm}
+/* round 55 mm */
+.round{width:55mm;height:55mm}
+</style></head>
+<body>
+<div class="rect" id="rect">
+  <img class="logo" src="../festival-posts/assets/osho-decor-logo.png" alt="Osho Decor">
+  <div class="band">SAMPLE BOOK</div>
+  <div class="nfs">NOT FOR SALE</div>
+  <div class="note">For display &amp; reference only · Property of Osho Decor</div>
+  <div class="foot">+91 98105 59026<b>|</b>oshodecor@gmail.com</div>
+</div>
+
+<svg class="round" id="round" viewBox="0 0 550 550" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="ring" d="M 275,275 m -236,0 a 236,236 0 1,1 472,0 a 236,236 0 1,1 -472,0"/>
+  </defs>
+  <circle cx="275" cy="275" r="273" fill="#E20886"/>
+  <circle cx="275" cy="275" r="199" fill="#fff"/>
+  <circle cx="275" cy="275" r="188" fill="none" stroke="#E20886" stroke-width="2.5"/>
+  <text font-family="PP" font-weight="600" font-size="35" fill="#fff" letter-spacing="3">
+    <textPath href="#ring" textLength="1468" lengthAdjust="spacing">SAMPLE BOOK  •  NOT FOR SALE  •  SAMPLE BOOK  •  NOT FOR SALE  •</textPath>
+  </text>
+  <image href="../festival-posts/assets/osho-decor-logo.png" x="105" y="180" width="340" height="65"/>
+  <text x="275" y="318" text-anchor="middle" font-family="PP" font-weight="600" font-size="44"
+        fill="#1A1A1A" letter-spacing="3">NOT FOR SALE</text>
+  <text x="275" y="362" text-anchor="middle" font-family="PP" font-weight="400" font-size="21"
+        fill="#6E6E6E" letter-spacing="1">For display &amp; reference only</text>
+</svg>
+</body></html>
