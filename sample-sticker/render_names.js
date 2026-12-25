@@ -23,7 +23,7 @@ function rect(n) {
   const foot = n.foot ? `<div class="foot">${n.foot}</div>` : '';
   return `<div class="rect${n.foot ? '' : ' nofoot'}" id="rect-${n.key}" style="--c:${n.color}">${head}
   <div class="band">SAMPLE BOOK</div><div class="nfs">NOT FOR SALE</div>
-  <div class="note">For reference only · Property of ${esc(n.prop)}</div>${foot}</div>`;
+  <div class="note">For reference only · Property of Osho International</div>${foot}</div>`;
 }
 
 function round(n) {
