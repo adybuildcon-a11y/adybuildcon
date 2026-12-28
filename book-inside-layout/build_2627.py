@@ -25,7 +25,6 @@ W, H = B.W, B.H
 BW, BH, CP = B.BOX_W, B.BOX_H, B.COL_PITCH
 GX = (B.PW - (2 * CP + BW)) / 2       # grid left inset inside a panel
 GRID_W = 2 * CP + BW
-STEP = 0.4                            # waterfall step between stacked mains (proof units)
 
 
 def codes(s):
@@ -35,7 +34,7 @@ def codes(s):
 BOOKS = [
     dict(name="Virinche", sub="Cotton-Blend Curtain Fabric", mains=["705"],
          smalls=codes("701, 702, 703, 704, 706, 707, 708, 709, 710, 711, 712, 713, 718, 720, 721, 723, 724, 725, 726, 727")),
-    dict(name="Texture Dimout", sub="Texture Dimout", mains=["6031", "6032", "6033", "6034"], rows=5,
+    dict(name="Texture Dimout", sub="Texture Dimout", mains=["6031", "6032", "6033", "6034"],
          smalls=codes("6051, 6052, 6053, 6054, 6451, 6452, 6453, 6454, 6471, 6472, 6473, 6474, 6461, 6462, 6463, 6464, 6712, 6713, 6714, 6611, 6612, 6613, 6614")),
     dict(name="Glory Cotton", sub="Cotton-Look Curtain Fabric", mains=["3110"],
          smalls=codes("3138, 3109, 3101, 3102, 3103, 3104, 3105, 3107, 3108, 3120, 3122, 3116, 3117, 3118, 3136, 3113, 3140, 3127"),
@@ -80,16 +79,12 @@ def small(x, y, code, w=BW, h=BH):
 
 
 def mains_block(panel, mains, size, top):
-    """One main, or a waterfall of mains stepped down-right; returns (html, bottom y)."""
-    n = len(mains)
-    ext = size + STEP * (n - 1)
-    x0 = B.PANEL_X[panel] + (B.PW - ext) / 2
-    out = [rect(x0 + i * STEP, top + i * STEP, size, size, " main") for i in range(n)]
-    txt = "Sr No. : " + " · ".join(html.escape(m) for m in mains)
-    if n > 1:
-        txt = "Main shades (top to bottom) – " + txt
-    out.append(label(x0 - .5, top + ext + .3, ext + 1, txt))
-    return "".join(out), top + ext + .62
+    """One big main box per book (owner: never several); its label lists every main shade.
+    Returns (html, bottom y)."""
+    x0 = B.PANEL_X[panel] + (B.PW - size) / 2
+    txt = ("Main shades – " if len(mains) > 1 else "") + "Sr No. : " + ", ".join(html.escape(m) for m in mains)
+    out = rect(x0, top, size, size, " main") + label(x0 - .5, top + size + .3, size + 1, txt)
+    return out, top + size + .62
 
 
 def title(panel, text, sub=None):
@@ -105,8 +100,6 @@ def fit_after_main(panel, book, size, top):
     out, bottom = mains_block(panel, book["mains"], size, top)
     gx0 = B.PANEL_X[panel] + .45
     gx1 = B.PANEL_X[panel] + B.PW - .45
-    ext = size + STEP * (len(book["mains"]) - 1)
-    mx0 = B.PANEL_X[panel] + (B.PW - ext) / 2
     n = len(book["smalls"])
     for w, h in [(BW, BH), (1.36, 1.02), (1.2, .9), (1.07, .8), (1.0, .75), (.93, .7)]:
         g, lab = (.3, .42) if w >= 1.2 else (.22, .36)
