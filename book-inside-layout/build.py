@@ -5,7 +5,7 @@ Two versions, one page per book:
   original  – as printed: big main box centred on panel 1, small boxes on panels 2 and 3.
   new       – the owner's change: big box moved up to the top of panel 1, the first row of
               small boxes placed under it, every small box shifted back by three, so panel 3
-              gains free places (dashed "Sr No. : ____" boxes) for more shades.
+              gains blank space for more shades (no boxes drawn there).
 
 Shade numbers are read from the printed proofs; spec text (Glory Cotton, Paris Dimout) and
 brand subtitles from curated-book/data.py.  Sizes are measured from the photos: page
@@ -160,9 +160,6 @@ def page(b, version):
         out.append(box(x, y, sr))
     for (x, y), sr in zip(free3, p3):
         out.append(box(x, y, sr))
-    if version == "new":                                    # the space gained on panel 3
-        for (x, y) in free3[len(p3):]:
-            out.append(box(x, y, "", empty=True))
     if len(p3) > len(free3):
         raise ValueError(f"{b['name']}: {len(p3)} boxes, {len(free3)} places on panel 3")
 
