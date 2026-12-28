@@ -56,7 +56,8 @@ BOOKS = [
 ]
 CARD_A = [  # one panel each, main 5 x 5 in; shades without codes on the sheet stay "Sr No. : ____"
     dict(name="Ecoluxe Dimout", sub="Dimout", mains=["8"], smalls=[None] * 12),
-    dict(name="Neo Crest", sub="100% Blackout", mains=["103"], smalls=[None] * 7),
+    dict(name="Neo Crest", sub="100% Blackout", mains=["103"],              # shade card: 101-110 less 104, 107
+         smalls=codes("101, 102, 105, 106, 108, 109, 110")),
     dict(name="Double Shade", sub="One Side Black", mains=["6"], smalls=codes("01, 02, 04, 08, 10, 11, 16, 19, 27")),
 ]
 NEO_SOFT = dict(name="Neo Soft", sub="Lining", mains=["8028"], smalls=codes("8001, 8003, 8004, 8005, 8007, 8029"))
