@@ -58,19 +58,21 @@ svg.fx{position:absolute;inset:0;width:100%;height:100%}
 #sig .tel{margin-top:34px;font-family:PP;font-weight:500;font-size:24px;letter-spacing:1.5px;color:#F4EEE2}
 #sig .tel span{color:#E1B35C;margin-right:10px}
 
-/* ---------- Onestep ---------- */
-#os{background:radial-gradient(ellipse at 50% 35%,#323844,#1E222A 70%)}
-#os .name{top:86px;font-family:PP;font-weight:600;font-size:40px;letter-spacing:22px;padding-left:22px;color:#F3EFE6}
-#os .name:after{content:"";display:block;width:90px;height:3px;background:#D7B166;margin:22px auto 0}
-#os .happy{top:230px;font-family:GV;font-size:140px;line-height:1;color:#E5C379}
-#os .steps{left:150px;right:150px;bottom:420px;height:300px}
-#os .step{position:absolute;bottom:0;width:120px;border-radius:6px 6px 0 0}
-#os .year{top:440px;font-family:CZ;font-weight:600;font-size:210px;line-height:1;letter-spacing:10px;color:#F3EFE6}
-#os .year b{font-weight:600;background:linear-gradient(180deg,#F1D38A,#C9993F);-webkit-background-clip:text;color:transparent}
-#os .tag{top:1000px;font-family:CG;font-style:italic;font-size:44px;line-height:1.3;color:#F3EFE6}
-#os .sub{top:1130px;font-family:CZ;font-weight:500;font-size:20px;letter-spacing:6px;color:#D7B166}
-#os .base{left:0;right:0;bottom:0;height:130px;background:#16191F;border-top:3px solid #D7B166;
-  display:flex;align-items:center;justify-content:center;font-family:PP;font-weight:600;font-size:30px;letter-spacing:14px;color:#F3EFE6;padding-left:14px}
+/* ---------- Onestep (brand: black "On", teal "Step", red step mark) ---------- */
+#os{background:radial-gradient(ellipse at 50% 32%,#FFFFFF,#F2F5F4 70%)}
+#os .frame{inset:30px 30px 250px 30px;border:2px solid #2D6B66}
+#os .frame2{inset:40px 40px 260px 40px;border:1px solid #BFD3D0}
+#os .kick{top:108px;font-family:CZ;font-weight:500;font-size:24px;letter-spacing:9px;color:#2D6B66}
+#os .kick:before,#os .kick:after{content:"";display:inline-block;width:70px;height:1.5px;background:#D9272E;vertical-align:middle;margin:0 22px}
+#os .happy{top:205px;font-family:GV;font-size:118px;line-height:1;color:#2D6B66}
+#os .year{top:360px;font-family:CZ;font-weight:600;font-size:220px;line-height:1;letter-spacing:10px;color:#1A1A1A}
+#os .year b{font-weight:600;color:#2D6B66}
+#os .steps{left:190px;right:190px;bottom:530px;height:200px}
+#os .step{position:absolute;bottom:0;width:100px;border-radius:5px 5px 0 0}
+#os .tag{top:850px;font-family:CG;font-style:italic;font-size:44px;line-height:1.3;color:#1A1A1A}
+#os .sub{top:975px;font-family:CZ;font-weight:500;font-size:19px;letter-spacing:6px;color:#D9272E}
+#os .foot{left:0;right:0;bottom:0;height:232px;background:#FFFFFF;border-top:5px solid #2D6B66;display:flex;align-items:center;justify-content:center}
+#os .foot img{height:150px}
 </style></head>
 <body>
 
@@ -111,13 +113,14 @@ svg.fx{position:absolute;inset:0;width:100%;height:100%}
 <!-- Onestep -->
 <section class="post" id="os">
   <svg class="fx" id="fx-os"></svg>
-  <div class="abs c name">ONESTEP</div>
+  <div class="abs frame"></div><div class="abs frame2"></div>
+  <div class="abs c kick">CHEERS TO 2027</div>
   <div class="abs c happy">Happy New Year</div>
   <div class="abs c year">20<b>27</b></div>
   <div class="abs steps" id="steps"></div>
   <div class="abs c tag">Every great year begins<br>with one step.</div>
   <div class="abs c sub">WISHING YOU A JOYFUL &amp; SUCCESSFUL 2027</div>
-  <div class="abs base">ONESTEP</div>
+  <div class="abs foot"><img src="assets/onestep-logo.png" alt="OneStep – Curtains | Carpet | Decor"></div>
 </section>
 
 <script>
@@ -173,22 +176,22 @@ burst(sg, 480, 300, 50, '#E8C574', 16, false);
 
 const os = document.getElementById('fx-os');
 os.setAttribute('viewBox', '0 0 1080 1350');
-sparkles(os, 120, [40, 40, 1000, 900], '#E5C379', 11);
-burst(os, 135, 520, 62, '#E5C379', 20, true);
-burst(os, 950, 500, 70, '#E5C379', 22, true);
-burst(os, 880, 140, 40, '#F3EFE6', 14, false);
-burst(os, 200, 140, 34, '#E5C379', 12, false);
+sparkles(os, 70, [60, 60, 960, 980], '#2D6B66', 11);
+burst(os, 135, 455, 56, '#2D6B66', 20, true);
+burst(os, 945, 455, 58, '#D9272E', 20, true);
+burst(os, 150, 690, 48, '#D9272E', 16, true);
+burst(os, 935, 690, 52, '#2D6B66', 16, true);
 
 // Onestep: steps rising to the year
 const steps = document.getElementById('steps');
-const cols = ['#4A505C', '#5A606D', '#6B7180', '#8C7A55', '#C9993F'];
+const cols = ['#C9CFCE', '#A7B0AF', '#6F9A95', '#2D6B66', '#D9272E'];
 cols.forEach((c, i) => {
   const d = document.createElement('div');
   d.className = 'step';
-  d.style.left = (i * 160) + 'px';
-  d.style.height = (50 + i * 48) + 'px';
+  d.style.left = (i * 150) + 'px';
+  d.style.height = (40 + i * 38) + 'px';
   d.style.background = c;
-  d.style.opacity = .55 + i * .09;
+  d.style.opacity = 1;
   steps.appendChild(d);
 });
 document.fonts.ready.then(() => document.body.dataset.ready = '1');
