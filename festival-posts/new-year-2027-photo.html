@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>New Year 2027 posts - photo background</title>
+<!-- Firework photo: "2026-01-01 Virada do ano em Angra dos Reis - 04.jpg", Wikimedia Commons, CC0 (free for commercial use, no credit needed) -->
+<style>
+@font-face{font-family:GV;src:url(assets/fonts/GreatVibes-400.ttf)}
+@font-face{font-family:CZ;src:url(assets/fonts/Cinzel-600.ttf);font-weight:600}
+@font-face{font-family:CZ;src:url(assets/fonts/Cinzel-500.ttf);font-weight:500}
+@font-face{font-family:CG;src:url(assets/fonts/CormorantGaramond-500i.ttf);font-style:italic;font-weight:500}
+@font-face{font-family:CG;src:url(assets/fonts/CormorantGaramond-600.ttf);font-weight:600}
+@font-face{font-family:FR;src:url(assets/fonts/Fraunces-700.ttf);font-weight:700}
+@font-face{font-family:PP;src:url(assets/fonts/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:PP;src:url(assets/fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:PP;src:url(assets/fonts/Poppins-SemiBold.ttf);font-weight:600}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#ddd;display:flex;flex-direction:column;gap:40px;padding:40px;align-items:flex-start}
+.post{width:1080px;height:1350px;position:relative;overflow:hidden}
+.abs{position:absolute}
+svg.fx{position:absolute;inset:0;width:100%;height:100%}
+.c{left:0;right:0;text-align:center}
+
+/* photo bursts: black background drops out with screen blending */
+.b{position:absolute;background:url(assets/firework-burst-cc0.jpg) center/cover;mix-blend-mode:screen;transform:translate(-50%,-50%) rotate(var(--r,0deg))}
+.pink{filter:hue-rotate(-75deg) saturate(1.9)} .teal{filter:hue-rotate(125deg) saturate(1.5) brightness(1.05)}
+.red{filter:hue-rotate(-38deg) saturate(2.1)} .white{filter:saturate(.15) brightness(1.15)}
+/* ---------- Osho Decor ---------- */
+#od{background:radial-gradient(ellipse at 50% 26%,#4A1650,#22102E 48%,#0E0714)}
+#od .frame{inset:30px 30px 292px 30px;border:2px solid rgba(226,189,98,.75)}
+#od .happy{top:548px;font-family:GV;font-size:128px;line-height:1;color:#FFF;text-shadow:0 0 34px rgba(226,8,134,.95),0 3px 10px rgba(0,0,0,.6)}
+#od .year{top:668px;font-family:CZ;font-weight:600;font-size:226px;line-height:1;letter-spacing:12px;padding-left:12px;background:linear-gradient(180deg,#FBE3A0,#D09A3C 58%,#F3D27E);-webkit-background-clip:text;color:transparent}
+#od .msg{top:898px;font-family:CG;font-style:italic;font-size:38px;line-height:1.3;color:#FFF6EA}
+#od .sign{top:1012px;font-family:CZ;font-weight:500;font-size:19px;letter-spacing:6px;color:#FF7CC4}
+#od .foot{left:0;right:0;bottom:0;height:262px;background:linear-gradient(180deg,#2A1638,#1C0F26);border-top:5px solid #E20886;color:#fff;text-align:center}
+#od .foot img{height:64px;margin-top:30px}
+#od .cols{display:flex;justify-content:space-around;margin-top:22px;font-family:PP;font-size:16px;line-height:1.45;color:#EDE3F0}
+#od .cols b{display:block;font-weight:600;font-size:15px;letter-spacing:3px;color:#F2B94B;margin-bottom:6px}
+#od .tel{margin-top:16px;font-family:PP;font-weight:500;font-size:24px;letter-spacing:1px}
+#od .tel span{color:#F2B94B;margin-right:10px}
+
+/* ---------- Osho Signature ---------- */
+#sig{background:linear-gradient(180deg,#F7F0E2,#EFE5D2)}
+#sig .drape{top:0;bottom:300px;width:230px;background:repeating-linear-gradient(90deg,#1B2647 0 26px,#2A3966 26px 44px,#1B2647 44px 70px)}
+#sig .drape.l{left:0;clip-path:polygon(0 0,100% 0,62% 46%,72% 100%,0 100%)}
+#sig .drape.r{right:0;clip-path:polygon(0 0,100% 0,100% 100%,28% 100%,38% 46%)}
+#sig .valance{top:0;left:0;right:0;height:46px;background:#1B2647;border-bottom:3px solid #B8913F}
+#sig .kick{top:92px;font-family:CZ;font-weight:500;font-size:28px;letter-spacing:12px;color:#1B2647}
+#sig .kick:before,#sig .kick:after{content:"";display:inline-block;width:70px;height:1.5px;background:#B8913F;vertical-align:middle;margin:0 22px}
+#sig .arch{left:250px;width:580px;top:170px;height:640px;border-radius:290px 290px 0 0;
+  background:radial-gradient(ellipse at 50% 30%,#2B3A6E,#16204A 60%,#0F1736);border:10px solid #E9D9B8;outline:3px solid #B8913F;overflow:hidden}
+#sig .arch .yr{position:absolute;left:0;right:0;top:300px;text-align:center;font-family:FR;font-weight:700;font-size:190px;line-height:1;
+  background:linear-gradient(180deg,#F3D58A,#C79A3E 60%,#EFCB76);-webkit-background-clip:text;color:transparent}
+#sig .arch .hny{position:absolute;left:0;right:0;top:500px;text-align:center;font-family:GV;font-size:86px;color:#F1DDA8}
+#sig .sill{left:240px;width:600px;top:810px;height:22px;background:#1B2647;border-top:3px solid #B8913F}
+#sig .msg{top:858px;font-family:CG;font-style:italic;font-size:38px;line-height:1.35;color:#1B2647}
+#sig .sign{top:970px;font-family:CZ;font-weight:500;font-size:20px;letter-spacing:6px;color:#9A7630}
+#sig .foot{left:0;right:0;bottom:0;height:300px;background:linear-gradient(180deg,#171B26,#11141C);border-top:3px solid #B8913F;text-align:center}
+#sig .logo{margin-top:72px;font-family:FR;font-weight:700;font-size:84px;color:#F4EEE2;letter-spacing:-1px}
+#sig .logo em{font-style:normal;color:#E1B35C}
+#sig .tel{margin-top:34px;font-family:PP;font-weight:500;font-size:24px;letter-spacing:1.5px;color:#F4EEE2}
+#sig .tel span{color:#E1B35C;margin-right:10px}
+
+/* ---------- Onestep ---------- */
+#os{background:radial-gradient(ellipse at 50% 26%,#1C5450,#0D2625 50%,#060F0F)}
+#os .frame{inset:30px 30px 262px 30px;border:2px solid rgba(255,255,255,.55)}
+#os .happy{top:558px;font-family:GV;font-size:128px;line-height:1;color:#FFF;text-shadow:0 0 34px rgba(60,190,175,.95),0 3px 10px rgba(0,0,0,.6)}
+#os .year{top:678px;font-family:CZ;font-weight:600;font-size:226px;line-height:1;letter-spacing:12px;padding-left:12px;color:#FFF}
+#os .year b{font-weight:600;color:#5FC4B6}
+#os .tag{top:912px;font-family:CG;font-style:italic;font-size:42px;line-height:1.25;color:#FFF}
+#os .sub{top:1036px;font-family:CZ;font-weight:500;font-size:19px;letter-spacing:5px;color:#FF8A8E}
+#os .foot{left:0;right:0;bottom:0;height:232px;background:#FFF;border-top:6px solid #D9272E;display:flex;align-items:center;justify-content:center}
+#os .foot img{height:150px}
+</style></head>
+<body>
+
+<!-- Osho Decor -->
+<section class="post" id="od">
+  <div class="b" style="left:540px;top:290px;width:760px;height:760px"></div>
+  <div class="b pink" style="left:205px;top:215px;width:470px;height:470px"></div>
+  <div class="b pink" style="left:890px;top:330px;width:420px;height:420px;--r:40deg"></div>
+  <div class="b" style="left:850px;top:120px;width:260px;height:260px;--r:80deg"></div>
+  <div class="b" style="left:150px;top:505px;width:190px;height:190px;--r:150deg"></div>
+  <div class="abs frame"></div>
+  <div class="abs c happy">Happy New Year</div>
+  <div class="abs c year">2027</div>
+  <div class="abs c msg">May the new year bring fresh colours,<br>warm homes and lasting success.</div>
+  <div class="abs c sign">— WARM WISHES FROM OSHO DECOR —</div>
+  <div class="abs foot">
+    <img src="assets/osho-decor-logo-white.png" alt="Osho Decor">
+    <div class="cols">
+      <div><b>OSHO INTERNATIONAL</b>1/29, 2nd Floor, WHS Timber Market, Opp. Richi Rich<br>Banquet, Near Mayapuri Metro Station, Delhi 110015</div>
+      <div><b>OUR WAREHOUSE</b>Plot No. 11, Sector 25 Part 2, Industrial Area,<br>Sector 25, Panipat, Haryana 132104</div>
+    </div>
+    <div class="tel"><svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:10px"><path fill="#F2B94B" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>CONTACT : +91 98105 59026</div>
+  </div>
+</section>
+
+<!-- Osho Signature -->
+<section class="post" id="sig">
+  <div class="abs drape l"></div><div class="abs drape r"></div><div class="abs valance"></div>
+  <div class="abs c kick">HAPPY NEW YEAR</div>
+  <div class="abs arch"><div class="b" style="left:190px;top:185px;width:400px;height:400px"></div><div class="b" style="left:415px;top:150px;width:330px;height:330px;--r:60deg"></div><div class="b white" style="left:330px;top:300px;width:220px;height:220px;--r:120deg"></div><div class="yr">2027</div><div class="hny">Cheers</div></div>
+  <div class="abs sill"></div>
+  <div class="abs c msg">Wishing you a year of grace, comfort<br>and timeless elegance.</div>
+  <div class="abs c sign">— OSHO SIGNATURE —</div>
+  <div class="abs foot">
+    <div class="logo">Osho <em>Signature</em></div>
+    <div class="tel"><svg width="22" height="22" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:10px"><path fill="#E1B35C" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>CONTACT : +91 98105 27231</div>
+  </div>
+</section>
+
+<!-- Onestep -->
+<section class="post" id="os">
+  <div class="b white" style="left:540px;top:295px;width:740px;height:740px"></div>
+  <div class="b teal" style="left:200px;top:220px;width:460px;height:460px"></div>
+  <div class="b red" style="left:890px;top:325px;width:420px;height:420px;--r:40deg"></div>
+  <div class="b teal" style="left:860px;top:115px;width:250px;height:250px;--r:80deg"></div>
+  <div class="b red" style="left:150px;top:510px;width:190px;height:190px;--r:150deg"></div>
+  <div class="abs frame"></div>
+  <div class="abs c happy">Happy New Year</div>
+  <div class="abs c year">20<b>27</b></div>
+  <div class="abs c tag">Every great year begins<br>with one step.</div>
+  <div class="abs c sub">WISHING YOU A JOYFUL &amp; SUCCESSFUL 2027</div>
+  <div class="abs foot"><img src="assets/onestep-logo.png" alt="OneStep – Curtains | Carpet | Decor"></div>
+</section>
+
+<script>document.fonts.ready.then(() => document.body.dataset.ready = '1');</script>
+</body></html>
